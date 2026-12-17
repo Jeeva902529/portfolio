@@ -4,2345 +4,1315 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Jeevanantham R — Data &amp; ERP Analyst</title>
-  <meta name="description" content="Jeevanantham R — Data &amp; ERP Analyst: Python, SQL, Power BI, NetSuite ERP reconciliation and full-stack web development.">
+  <title>Jeevanantham R — Data Analyst | ERP Analyst</title>
+  <meta name="description"
+    content="Jeevanantham R — Data Analyst & ERP Analyst. Turning messy marketplace data into numbers finance teams can trust. 50,000+ daily transactions reconciled into NetSuite.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet">
   <style>
     :root {
-      --bg: #f4efe6;
-      --paper: #fffaf0;
-      --ink: #16140f;
-      --mute: #6b6556;
-      --line: #d9d0bd;
-      --a: #ff5a1f;
-      --b: #2f5bff;
-      --c: #12a36b;
-      --code: #16140f;
-      --codeink: #f4efe6;
-      color-scheme: light;
-      --f: 'Space Grotesk', system-ui, sans-serif;
-      --s: 'Fraunces', Georgia, serif;
-      --m: 'JetBrains Mono', ui-monospace, monospace
-    }
-
-    @media(prefers-color-scheme:dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #0f0e0b;
-        --paper: #17150f;
-        --ink: #f4efe6;
-        --mute: #a39b88;
-        --line: #2e2a20;
-        --a: #ff7a45;
-        --b: #7b96ff;
-        --c: #37d596;
-        --code: #0a0907;
-        --codeink: #f4efe6;
-        color-scheme: dark
-      }
-    }
-
-    :root[data-theme="dark"] {
-      --bg: #0f0e0b;
-      --paper: #17150f;
-      --ink: #f4efe6;
-      --mute: #a39b88;
-      --line: #2e2a20;
-      --a: #ff7a45;
-      --b: #7b96ff;
-      --c: #37d596;
-      --code: #0a0907;
-      --codeink: #f4efe6;
-      color-scheme: dark
+      --bg: #FAFAF7;
+      --surface: #FFFFFF;
+      --text: #111111;
+      --muted: #555550;
+      --border: #E5E3DC;
+      --accent: #2F6B4F;
+      --accent-hover: #24543D;
+      --accent-soft: #EDF4F0;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --head: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --max: 1000px;
     }
 
     * {
-      box-sizing: border-box
-    }
-
-    :root {
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px)
+      box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 80px
     }
 
     body {
       margin: 0;
       background: var(--bg);
-      color: var(--ink);
-      font: 400 1rem/1.65 var(--f);
-      overflow-x: hidden
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-      background-size: 48px 48px;
-      opacity: .35;
-      mask-image: radial-gradient(ellipse at 50% 0, #000, transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse at 50% 0, #000, transparent 75%)
+    img {
+      display: block;
+      max-width: 100%;
     }
 
     a {
       color: inherit;
-      text-decoration: none
     }
 
-    .w {
-      width: min(1120px, calc(100% - 40px));
-      margin-inline: auto
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
     }
 
+    /* 1. Sticky Navbar */
     header {
       position: sticky;
-      top: env(safe-area-inset-top, 0px);
-      z-index: 20;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: color-mix(in srgb, var(--bg) 80%, transparent);
-      border-bottom: 1px solid var(--line)
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 250, 247, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
     }
 
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 60px
+      gap: 16px;
+      height: 64px;
     }
 
-    .logo {
-      font: 700 1rem var(--m)
+    .brand {
+      font-family: var(--head);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      white-space: nowrap;
     }
 
-    .logo b {
-      color: var(--a)
-    }
-
-    .links {
+    .nav-links {
       display: flex;
-      gap: 4px;
-      font: 500 .78rem var(--m)
-    }
-
-    .links a {
-      padding: 6px 10px;
-      border-radius: 6px;
-      color: var(--mute)
-    }
-
-    .links a:hover,
-    .links a.on {
-      background: var(--ink);
-      color: var(--bg)
-    }
-
-    #tg {
-      border: 1px solid var(--line);
-      background: var(--paper);
-      color: var(--ink);
-      border-radius: 8px;
-      width: 36px;
-      height: 36px;
-      cursor: pointer;
-      font-size: 1rem
-    }
-
-    @media(max-width:760px) {
-      .links {
-        display: none
-      }
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 40px;
       align-items: center;
-      min-height: calc(100svh - 60px);
-      padding: 48px 0
-    }
-
-    @media(max-width:860px) {
-      .hero {
-        grid-template-columns: 1fr
-      }
-    }
-
-    .tag {
-      display: inline-flex;
-      gap: 8px;
-      align-items: center;
-      font: 500 .75rem var(--m);
-      padding: 6px 12px;
-      border: 1px dashed var(--c);
-      color: var(--c);
-      border-radius: 99px
-    }
-
-    .tag i {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--c);
-      animation: p 1.6s infinite
-    }
-
-    @keyframes p {
-      50% {
-        opacity: .25
-      }
-    }
-
-    h1 {
-      font: 800 clamp(2.6rem, 6.5vw, 5.2rem)/.96 var(--s);
-      letter-spacing: -.03em;
-      margin: 22px 0 14px
-    }
-
-    h1 em {
-      font-style: italic;
-      font-weight: 400;
-      color: var(--a)
-    }
-
-    .role {
-      font: 500 .95rem var(--m);
-      color: var(--mute);
-      margin-bottom: 18px;
-      min-height: 1.6em
-    }
-
-    .role span {
-      color: var(--ink)
-    }
-
-    .role::after {
-      content: "▍";
-      color: var(--a);
-      animation: p 1s infinite
-    }
-
-    .lead {
-      max-width: 56ch;
-      color: var(--mute);
-      font-size: 1.08rem
-    }
-
-    .btns {
-      display: flex;
-      gap: 12px;
+      gap: 22px;
       flex-wrap: wrap;
-      margin-top: 26px
     }
 
-    .btn {
-      font: 700 .85rem var(--m);
-      padding: 13px 20px;
-      border: 2px solid var(--ink);
-      border-radius: 10px;
-      background: var(--ink);
-      color: var(--bg);
-      box-shadow: 4px 4px 0 var(--a);
-      transition: transform .15s, box-shadow .15s
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.15s ease;
     }
 
-    .btn:hover {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 var(--a)
+    .nav-links a:hover {
+      color: var(--text);
     }
 
-    .btn.g {
-      background: transparent;
-      color: var(--ink);
-      box-shadow: 4px 4px 0 var(--b)
+    .nav-links .nav-resume {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: background 0.15s ease;
     }
 
-    .plot {
-      background: var(--code);
-      border-radius: 16px;
-      border: 2px solid var(--ink);
-      box-shadow: 8px 8px 0 var(--b);
-      overflow: hidden
+    .nav-links .nav-resume:hover {
+      background: var(--accent-hover);
+      color: #FFFFFF;
     }
 
-    .plot .bar {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      padding: 10px 14px;
-      border-bottom: 1px solid #ffffff1f;
-      font: 500 .7rem var(--m);
-      color: #a39b88
-    }
-
-    .plot .bar i {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #ff5f56
-    }
-
-    .plot .bar i:nth-child(2) {
-      background: #ffbd2e
-    }
-
-    .plot .bar i:nth-child(3) {
-      background: #27c93f
-    }
-
-    .plot .bar span {
-      margin-left: auto
-    }
-
-    canvas {
-      display: block;
-      width: 100%;
-      height: 340px;
-      cursor: crosshair
-    }
-
-    .plot .ft {
-      padding: 10px 14px;
-      border-top: 1px solid #ffffff1f;
-      font: 500 .7rem var(--m);
-      color: #a39b88
-    }
-
-    .plot .ft b {
-      color: #ff7a45
-    }
-
-    section {
-      padding: 84px 0
-    }
-
-    .cell {
-      display: grid;
-      grid-template-columns: 90px 1fr;
-      gap: 18px;
-      margin-bottom: 22px
-    }
-
-    @media(max-width:700px) {
-      .cell {
-        grid-template-columns: 1fr;
-        gap: 6px
+    @media (max-width: 680px) {
+      .nav-links a:not(.nav-resume) {
+        display: none;
       }
     }
 
-    .in {
-      font: 500 .75rem var(--m);
-      color: var(--b);
-      padding-top: 18px
+    /* Sections & soft fade-in */
+    section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
     }
 
-    .in.o {
-      color: var(--a)
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
-    .box {
-      background: var(--paper);
-      border: 1.5px solid var(--ink);
-      border-radius: 14px;
-      padding: 26px;
-      position: relative
+    .reveal.in {
+      opacity: 1;
+      transform: none;
     }
 
-    .box h2,
-    .box h3 {
-      font-family: var(--s);
-      margin: 0 0 10px;
-      letter-spacing: -.02em
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    h1, h2, h3 {
+      font-family: var(--head);
+      letter-spacing: -0.025em;
+      margin: 0;
+      color: var(--text);
     }
 
     h2 {
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      line-height: 1.08
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      font-weight: 700;
+      margin-bottom: 10px;
     }
 
-    h2 em {
-      color: var(--a)
+    .sec-sub {
+      color: var(--muted);
+      margin: 0 0 32px;
+      max-width: 62ch;
     }
 
-    .box p {
-      margin: 0 0 12px;
-      color: var(--mute)
-    }
-
-    .about-wrap {
+    /* 2. Hero */
+    .hero {
+      padding: 64px 0 56px;
       display: grid;
-      grid-template-columns: 1fr 370px;
-      gap: 26px;
-      align-items: start
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
     }
 
-    @media(max-width:880px) {
-      .about-wrap {
-        grid-template-columns: 1fr
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 44px 0 40px;
+        gap: 28px;
       }
     }
 
-    .etl-sim {
-      border: 2px solid var(--ink);
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--code);
-      color: var(--codeink);
-      box-shadow: 6px 6px 0 var(--a);
-      font-family: var(--m);
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 8px;
     }
 
-    .etl-head {
+    .hero-role {
+      font-family: var(--head);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 18px;
+    }
+
+    .hero-lead {
+      color: var(--muted);
+      font-size: 1.04rem;
+      margin: 0 0 26px;
+      max-width: 48ch;
+    }
+
+    .btn-row {
       display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 12px;
-      background: #1f1c15;
-      border-bottom: 1.5px solid #2e2a20;
-      font-size: .72rem;
-      color: #a9a18e;
-    }
-
-    .etl-dots {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .etl-dots i {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .etl-dots i:nth-child(1) { background: #ff5f56; }
-    .etl-dots i:nth-child(2) { background: #ffbd2e; }
-    .etl-dots i:nth-child(3) { background: #27c93f; }
-
-    .etl-tabs {
-      display: flex;
-      gap: 4px;
-      padding: 8px 10px 0;
-      background: #1a1711;
-      border-bottom: 1px solid #2e2a20;
-      overflow-x: auto;
-    }
-
-    .etl-tab {
-      border: 0;
-      background: transparent;
-      color: #9e9684;
-      font: 500 .72rem var(--m);
-      padding: 6px 10px;
-      border-radius: 7px 7px 0 0;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: .15s;
-    }
-
-    .etl-tab:hover { color: #fff; }
-    .etl-tab.on {
-      background: var(--code);
-      color: #ff7a45;
-      border: 1px solid #2e2a20;
-      border-bottom-color: var(--code);
-    }
-
-    .etl-body {
-      padding: 12px 14px;
-      font-size: .74rem;
-      line-height: 1.55;
-    }
-
-    .etl-ctrl {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .etl-run {
-      border: 1.5px solid #ff7a45;
-      background: #ff5a1f22;
-      color: #ff9c73;
-      font: 600 .72rem var(--m);
-      padding: 5px 11px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: .15s;
-    }
-
-    .etl-run:hover {
-      background: var(--a);
-      color: #fff;
-    }
-
-    .etl-run:disabled {
-      opacity: .6;
-      cursor: wait;
-    }
-
-    .etl-stat {
-      font-size: .68rem;
-      color: #8f8776;
-    }
-
-    .etl-stat b { color: #37d596; }
-
-    .etl-prog {
-      height: 4px;
-      background: #2a261d;
-      border-radius: 99px;
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-
-    .etl-prog > span {
-      display: block;
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--a), var(--c));
-      transition: width .25s ease;
-    }
-
-    .etl-log {
-      min-height: 132px;
-      max-height: 150px;
-      overflow-y: auto;
-      background: #100e0a;
-      border: 1px solid #2b271e;
+      justify-content: center;
+      padding: 11px 18px;
       border-radius: 8px;
-      padding: 9px 10px;
-      font-size: .71rem;
-      line-height: 1.6;
-      color: #d7cfbe;
+      font-size: 0.93rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .etl-log .ok { color: #37d596; }
-    .etl-log .inf { color: #7b96ff; }
-    .etl-log .wrn { color: #ffbd2e; }
+    .btn:hover {
+      border-color: var(--text);
+    }
 
-    .etl-kpis {
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .hero-links {
+      font-size: 0.92rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .hero-links a {
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+    }
+
+    .hero-links a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .hero-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 10px 30px rgba(17, 17, 17, 0.05);
+    }
+
+    .hero-frame img {
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top left;
+    }
+
+    .hero-cap {
+      padding: 10px 4px 2px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* 3. Impact Strip */
+    .impact {
+      padding: 36px 0;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .impact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 18px;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: var(--head);
+      font-size: clamp(1.65rem, 3vw, 2.1rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .stat span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* 4. About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 600px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    .monogram {
+      width: 112px;
+      height: 112px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--head);
+      font-weight: 800;
+      font-size: 2rem;
+      color: var(--accent);
+      letter-spacing: -0.04em;
+    }
+
+    .monogram span {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .about-body p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+
+    .about-open {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    /* 5. Featured Projects */
+    .proj-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 10px;
+      gap: 22px;
     }
 
-    .etl-kpi {
-      background: #1c1912;
-      border: 1px solid #2e2a20;
-      border-radius: 8px;
-      padding: 6px 8px;
-      text-align: center;
-    }
-
-    .etl-kpi strong {
-      display: block;
-      font-size: .86rem;
-      color: #fff;
-    }
-
-    .etl-kpi span {
-      font-size: .62rem;
-      color: #9e9684;
-    }
-
-    .code-wrap {
-      position: relative;
-      margin-top: 14px;
-    }
-
-    .code-wrap .code { margin-top: 0; }
-
-    .copy-btn {
-      position: absolute;
-      top: 9px;
-      right: 9px;
-      border: 1px solid #3a3427;
-      background: #231f17;
-      color: #d7cfbe;
-      font: 500 .68rem var(--m);
-      padding: 3px 8px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .copy-btn:hover { border-color: var(--a); color: #fff; }
-
-    .code {
-      background: var(--code);
-      color: var(--codeink);
-      border-radius: 10px;
-      padding: 16px 18px;
-      font: 400 .85rem/1.7 var(--m);
-      overflow-x: auto;
-      margin-top: 14px;
-      white-space: pre
-    }
-
-    .k {
-      color: #ff7a45
-    }
-
-    .s {
-      color: #37d596
-    }
-
-    .n {
-      color: #7b96ff
-    }
-
-    .skills {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px
-    }
-
-    @media(max-width:700px) {
-      .skills {
-        grid-template-columns: 1fr
+    @media (max-width: 880px) {
+      .proj-grid {
+        grid-template-columns: 1fr;
       }
     }
 
-    .skills .box h3 {
-      font: 700 .8rem var(--m);
-      text-transform: uppercase;
-      letter-spacing: .1em;
-      color: var(--a);
-      margin-bottom: 14px
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-img {
+      aspect-ratio: 16 / 10;
+      background: #F2F1EC;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-body h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .card-stack {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .card-pbr {
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+      font-size: 0.89rem;
+      color: var(--muted);
+      display: grid;
+      gap: 8px;
+    }
+
+    .card-pbr li strong {
+      color: var(--text);
+      font-weight: 600;
+      display: inline-block;
+      min-width: 62px;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-actions .btn {
+      padding: 8px 13px;
+      font-size: 0.85rem;
+    }
+
+    .more-title {
+      font-family: var(--head);
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 34px 0 14px;
+      color: var(--text);
+    }
+
+    .more-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .more-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .mini-card h4 {
+      font-family: var(--head);
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .mini-card p {
+      margin: 0 0 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .mini-card a {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .mini-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* 7. Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 680px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .skill-box h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 12px;
     }
 
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px
+      gap: 8px;
     }
 
     .chip {
-      font: 500 .8rem var(--m);
-      padding: 6px 11px;
-      border: 1.5px solid var(--line);
-      border-radius: 7px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
       background: var(--bg);
-      transition: .15s
+      border: 1px solid var(--border);
+      color: var(--text);
     }
 
-    .chip:hover {
-      border-color: var(--a);
-      transform: rotate(-2deg) translateY(-2px)
-    }
-
-    .proj {
+    /* 8. Experience */
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+      border-left: 2px solid var(--border);
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px
+      gap: 32px;
     }
 
-    @media(max-width:800px) {
-      .proj {
-        grid-template-columns: 1fr
+    .tl-item {
+      position: relative;
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -32px;
+      top: 7px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+
+    .tl-date {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .tl-item h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .tl-item ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    .tl-edu {
+      font-size: 0.93rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* 9. Proof Row (SQL Queries) */
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 780px) {
+      .proof-grid {
+        grid-template-columns: 1fr;
       }
     }
 
-    .flt {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-      align-items: center
-    }
-
-    .fb {
-      font: 500 .78rem var(--m);
-      padding: 7px 13px;
-      border: 1.5px solid var(--ink);
-      border-radius: 8px;
-      background: var(--paper);
-      color: var(--ink);
-      cursor: pointer;
-      transition: transform .15s, background .15s, color .15s
-    }
-
-    .fb:hover {
-      transform: translateY(-2px)
-    }
-
-    .fb.on {
-      background: var(--ink);
-      color: var(--bg)
-    }
-
-    .pc {
-      background: var(--paper);
-      border: 1.5px solid var(--ink);
-      border-radius: 16px;
+    .sql-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform .2s, box-shadow .2s
     }
 
-    .pc[hidden] {
-      display: none
-    }
-
-    .pc:hover {
-      transform: translate(-3px, -3px);
-      box-shadow: 7px 7px 0 var(--a)
-    }
-
-    .pv {
-      height: 200px;
-      display: grid;
-      place-items: center;
-      font: 800 3rem var(--s);
-      color: #fff;
-      position: relative;
-      background: var(--b);
-      border-bottom: 1.5px solid var(--ink);
-      overflow: hidden
-    }
-
-    .pv.two {
-      background: var(--a)
-    }
-
-    .pv.three {
-      background: var(--c)
-    }
-
-    .pv::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(45deg, #ffffff14 0 8px, transparent 8px 16px)
-    }
-
-    .pv.pic {
-      background: var(--bg);
-      padding: 8px;
-      cursor: pointer
-    }
-
-    .pv.pic::after {
-      display: none
-    }
-
-    .pv.pic img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 6px;
-      display: block;
-      transition: transform .35s ease
-    }
-
-    .pc:hover .pv.pic img {
-      transform: scale(1.03)
-    }
-
-    .cnt {
-      position: absolute;
-      right: 10px;
-      bottom: 10px;
-      z-index: 2;
-      font: 500 .68rem var(--m);
-      padding: 4px 8px;
-      border-radius: 6px;
-      background: var(--ink);
-      color: var(--bg);
-      border: 1px solid var(--bg)
-    }
-
-    .pv span:not(.cnt) {
-      position: relative;
-      z-index: 1
-    }
-
-    .pb {
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      flex: 1
-    }
-
-    .st {
-      font: 500 .7rem var(--m);
+    .sql-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.83rem;
+      font-weight: 600;
       display: flex;
       justify-content: space-between;
-      color: var(--mute);
+      align-items: center;
+    }
+
+    .sql-head span {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+    }
+
+    .sql-card pre {
+      margin: 0;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      line-height: 1.55;
+      color: var(--text);
+      background: #F6F5F0;
+      overflow-x: auto;
+    }
+
+    /* 10. Footer / Contact */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 64px 0 40px;
+    }
+
+    .contact-box h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.3rem);
       margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: .08em
     }
 
-    .pb h3 {
-      font: 600 1.35rem var(--s);
-      margin: 0 0 8px
+    .contact-email {
+      display: inline-block;
+      font-family: var(--head);
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      margin-bottom: 22px;
     }
 
-    .pb p {
-      color: var(--mute);
-      font-size: .95rem;
-      margin: 0 0 14px;
-      flex: 1
+    .contact-email:hover {
+      text-decoration: underline;
     }
 
-    .pb-acts {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      align-items: center
+    .copy-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 28px;
     }
 
-    .pb a.l,
-    .pb button.l {
-      font: 700 .82rem var(--m);
-      color: var(--a);
-      background: none;
-      border: 0;
-      padding: 0;
-      cursor: pointer;
-      text-align: left
-    }
-
-    .pb a.l.alt {
-      color: var(--b)
-    }
-
-    .pb button.l:hover,
-    .pb a.l:hover {
-      text-decoration: underline
-    }
-
-    .tl {
-      border-left: 2px solid var(--ink);
-      margin-left: 6px
-    }
-
-    .ti {
-      position: relative;
-      padding: 0 0 28px 28px
-    }
-
-    .ti::before {
-      content: "";
-      position: absolute;
-      left: -8px;
-      top: 6px;
-      width: 14px;
-      height: 14px;
-      background: var(--a);
-      border: 2px solid var(--ink);
-      border-radius: 50%
-    }
-
-    .ti .d {
-      font: 500 .75rem var(--m);
-      color: var(--a)
-    }
-
-    .ti h3 {
-      font: 600 1.25rem var(--s);
-      margin: 2px 0
-    }
-
-    .ti .o2 {
-      font-size: .9rem;
-      color: var(--mute);
-      font-weight: 500
-    }
-
-    .ti ul {
-      margin: 8px 0 0;
-      padding-left: 18px;
-      color: var(--mute);
-      font-size: .93rem
-    }
-
-    .certs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px
-    }
-
-    .ct {
-      background: var(--paper);
-      border: 1.5px solid var(--ink);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform .2s, box-shadow .2s
-    }
-
-    .ct:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 5px 5px 0 var(--c)
-    }
-
-    .ct-img {
-      height: 175px;
-      background: var(--bg);
-      border-bottom: 1.5px solid var(--ink);
-      display: grid;
-      place-items: center;
-      padding: 10px;
-      position: relative;
-      cursor: pointer;
-      overflow: hidden
-    }
-
-    .ct-img img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 6px;
-      transition: transform .3s ease
-    }
-
-    .ct:hover .ct-img img {
-      transform: scale(1.03)
-    }
-
-    .ct-b {
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1
-    }
-
-    .ct small {
-      font: 500 .68rem var(--m);
-      color: var(--c);
-      text-transform: uppercase;
-      letter-spacing: .08em
-    }
-
-    .ct strong {
-      display: block;
-      font: 600 1.08rem var(--s);
-      margin: 4px 0
-    }
-
-    .ct-b>span {
-      font-size: .85rem;
-      color: var(--mute)
-    }
-
-    .ct-acts {
-      display: flex;
-      gap: 14px;
-      margin-top: auto;
-      padding-top: 12px;
-      font: 700 .75rem var(--m)
-    }
-
-    .ct-acts button {
-      background: none;
-      border: 0;
-      padding: 0;
-      color: var(--a);
-      font: inherit;
-      cursor: pointer
-    }
-
-    .ct-acts button:hover {
-      text-decoration: underline
-    }
-
-    .lb {
+    /* 6. Case Study Modal */
+    .modal-bd {
       position: fixed;
       inset: 0;
-      z-index: 60;
-      background: rgba(10, 9, 7, .82);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      z-index: 100;
+      background: rgba(17, 17, 17, 0.55);
       display: none;
-      place-items: center;
-      padding: 18px
-    }
-
-    .lb.on {
-      display: grid
-    }
-
-    .lb-box {
-      width: min(920px, 100%);
-      max-height: 92vh;
-      background: var(--paper);
-      color: var(--ink);
-      border: 2px solid var(--ink);
-      border-radius: 16px;
-      box-shadow: 10px 10px 0 var(--a);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden
-    }
-
-    .lb-hd {
-      display: flex;
       align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-bd.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: min(820px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal-top {
+      display: flex;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 18px;
-      border-bottom: 1.5px solid var(--ink);
-      background: var(--bg)
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
     }
 
-    .lb-hd h3 {
-      margin: 0;
-      font: 700 1.15rem var(--s)
-    }
-
-    .lb-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font: 500 .78rem var(--m);
-      color: var(--mute)
-    }
-
-    .lb-x {
+    .modal-close {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
       width: 34px;
       height: 34px;
       border-radius: 8px;
-      border: 1.5px solid var(--ink);
-      background: var(--paper);
-      color: var(--ink);
-      font: 700 1.1rem var(--m);
-      cursor: pointer
-    }
-
-    .lb-x:hover {
-      background: var(--ink);
-      color: var(--bg)
-    }
-
-    .lb-stage {
-      position: relative;
-      background: var(--code);
-      display: grid;
-      place-items: center;
-      min-height: 260px;
-      padding: 12px;
-      overflow: hidden
-    }
-
-    .lb-stage img {
-      max-width: 100%;
-      max-height: 58vh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 6px;
-      display: block
-    }
-
-    .lb-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      border: 1.5px solid var(--ink);
-      background: var(--paper);
-      color: var(--ink);
-      font: 700 1rem var(--m);
+      font-size: 1.2rem;
       cursor: pointer;
-      display: grid;
-      place-items: center
+      flex-shrink: 0;
     }
 
-    .lb-nav:hover {
-      background: var(--a);
-      color: #fff
+    .modal-close:hover {
+      border-color: var(--text);
     }
 
-    .lb-nav[hidden] {
-      display: none
+    .modal-stage {
+      background: #F2F1EC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 10px;
     }
 
-    .lb-prev {
-      left: 12px
+    .modal-stage img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      margin: 0 auto;
     }
 
-    .lb-next {
-      right: 12px
-    }
-
-    .lb-thumbs {
+    .modal-thumbs {
       display: flex;
       gap: 8px;
-      padding: 10px 16px;
       overflow-x: auto;
-      border-top: 1.5px solid var(--line);
-      background: var(--bg)
+      margin-bottom: 18px;
+      padding-bottom: 4px;
     }
 
-    .lb-thumbs[hidden] {
-      display: none
-    }
-
-    .lb-th {
-      flex: 0 0 auto;
-      width: 68px;
-      height: 48px;
+    .modal-th {
+      border: 2px solid transparent;
       border-radius: 6px;
-      border: 2px solid var(--line);
-      background: var(--code);
       padding: 0;
+      background: none;
+      cursor: pointer;
+      width: 84px;
+      height: 52px;
       overflow: hidden;
-      cursor: pointer
+      flex-shrink: 0;
     }
 
-    .lb-th.on {
-      border-color: var(--a)
+    .modal-th.on {
+      border-color: var(--accent);
     }
 
-    .lb-th img {
+    .modal-th img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block
     }
 
-    .lb-ft {
-      padding: 12px 18px;
-      border-top: 1.5px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap
-    }
-
-    .lb-ft p {
-      margin: 0;
-      font-size: .88rem;
-      color: var(--mute)
-    }
-
-    .lb-cap {
-      font: 500 .75rem var(--m);
-      color: var(--a)
-    }
-
-    form {
+    .modal-grid {
       display: grid;
-      gap: 12px;
-      margin-top: 6px
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 18px 0;
     }
 
-    .fr {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px
-    }
-
-    @media(max-width:600px) {
-      .fr {
-        grid-template-columns: 1fr
+    @media (max-width: 680px) {
+      .modal-grid {
+        grid-template-columns: 1fr;
       }
     }
 
-    input,
-    textarea {
-      width: 100%;
-      font: 400 .95rem var(--m);
-      padding: 13px;
-      border: 1.5px solid var(--ink);
-      border-radius: 10px;
+    .modal-box {
       background: var(--bg);
-      color: var(--ink)
-    }
-
-    textarea {
-      min-height: 120px;
-      resize: vertical
-    }
-
-    input:focus,
-    textarea:focus {
-      outline: 3px solid var(--a);
-      outline-offset: 1px
-    }
-
-    button.btn {
-      cursor: pointer;
-      justify-self: start;
-      font-family: var(--m)
-    }
-
-    .big {
-      font: 800 clamp(1.4rem, 3.5vw, 2.2rem) var(--s);
-      word-break: break-word
-    }
-
-    footer {
-      border-top: 1.5px solid var(--ink);
-      padding: 26px 0;
-      font: 500 .78rem var(--m);
-      color: var(--mute)
-    }
-
-    footer .w {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px
-    }
-
-    .rv {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: .6s
-    }
-
-    .rv.v {
-      opacity: 1;
-      transform: none
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-      .rv {
-        opacity: 1;
-        transform: none;
-        transition: none
-      }
-
-      * {
-        animation: none !important
-      }
-    }
-
-    #scroll-prog {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--a), var(--b), var(--c));
-      z-index: 9999;
-      pointer-events: none;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .cmd-btn {
-      border: 1.5px solid var(--ink);
-      background: var(--paper);
-      color: var(--ink);
-      font: 500 .74rem var(--m);
-      padding: 5px 10px;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: .15s;
+      padding: 14px;
+      font-size: 0.89rem;
+      color: var(--muted);
     }
 
-    .cmd-btn:hover {
-      background: var(--ink);
-      color: var(--bg);
+    .modal-box strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-size: 0.85rem;
     }
 
-    .plot-ctrl {
-      margin-left: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+    .modal-meta {
+      font-size: 0.89rem;
+      color: var(--muted);
+      margin: 10px 0;
     }
 
-    .pk {
-      border: 1px solid #3a3427;
-      background: #221e16;
-      color: #c7bfb0;
-      font: 500 .66rem var(--m);
-      padding: 2px 7px;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-
-    .pk:hover, .pk.on {
-      border-color: var(--a);
-      color: #fff;
-      background: #ff5a1f33;
-    }
-
-    .chip {
-      cursor: pointer;
-      transition: transform .12s, background .15s, color .15s, border-color .15s;
-    }
-
-    .chip:hover {
-      transform: translateY(-1px);
-      border-color: var(--a);
-    }
-
-    .chip.on {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
-
-    .skill-match {
-      margin-top: 14px;
-      padding: 10px 14px;
-      border: 1.5px dashed var(--line);
-      border-radius: 10px;
-      background: var(--paper);
-      font: 500 .78rem var(--m);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .skill-match a {
-      color: var(--b);
-      text-decoration: none;
-      border: 1px solid var(--line);
-      padding: 3px 9px;
-      border-radius: 99px;
-      background: var(--bg);
-      font-size: .74rem;
-    }
-
-    .skill-match a:hover {
-      border-color: var(--b);
-      background: var(--b);
-      color: #fff;
-    }
-
-    .pc, .ct {
-      transition: transform .18s ease, box-shadow .18s ease;
-      transform-style: preserve-3d;
-    }
-
-    #cmdk-bd {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 14, 11, .68);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 11vh 16px 16px;
-      z-index: 9998;
-    }
-
-    #cmdk-bd.on { display: flex; }
-
-    .cmdk {
-      width: min(560px, 100%);
-      background: var(--paper);
-      border: 2px solid var(--ink);
-      border-radius: 14px;
-      box-shadow: 8px 8px 0 var(--a);
-      overflow: hidden;
-    }
-
-    .cmdk-in {
-      width: 100%;
-      border: 0;
-      border-bottom: 1.5px solid var(--line);
-      background: var(--paper);
-      color: var(--ink);
-      font: 500 .95rem var(--m);
-      padding: 14px 16px;
-      outline: none;
-    }
-
-    .cmdk-list {
-      max-height: 320px;
-      overflow-y: auto;
-      padding: 6px;
-    }
-
-    .cmdk-item {
-      width: 100%;
-      border: 0;
-      background: transparent;
-      color: var(--ink);
-      font: 500 .84rem var(--f);
-      padding: 9px 12px;
-      border-radius: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      text-align: left;
-    }
-
-    .cmdk-item:hover, .cmdk-item.act {
-      background: var(--ink);
-      color: var(--bg);
-    }
-
-    .cmdk-item span:last-child {
-      font: 500 .7rem var(--m);
-      opacity: .7;
-    }
-
-    #toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--ink);
-      color: var(--bg);
-      border: 2px solid var(--a);
-      font: 500 .78rem var(--m);
-      padding: 9px 14px;
-      border-radius: 10px;
-      box-shadow: 4px 4px 0 var(--a);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: .2s;
-      z-index: 9999;
-    }
-
-    #toast.on {
-      opacity: 1;
-      transform: translateY(0);
+    .modal-note {
+      font-size: 0.82rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 8px 12px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-top: 6px;
     }
   </style>
 </head>
 
 <body>
-  <div id="scroll-prog" aria-hidden="true"></div>
+  <!-- 1. Navbar -->
   <header>
-    <div class="w nav">
-      <a class="logo" href="#home">jeeva<b>.py</b></a>
-      <nav class="links">
-        <a href="#home" class="on">home</a>
-        <a href="#about">about</a>
-        <a href="#skills">skills</a>
-        <a href="#projects">projects</a>
-        <a href="#experience">experience</a>
-        <a href="#certs">certs</a>
-        <a href="#contact">contact</a>
+    <div class="wrap nav">
+      <a href="#top" class="brand">Jeevanantham R</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <a href="assets/resume/Jeevanantham_R_Resume.pdf" class="nav-resume" target="_blank" rel="noopener">Resume ↓</a>
       </nav>
-      <div class="nav-actions">
-        <button class="cmd-btn" id="cmdk-open" type="button" title="Quick Command Palette (Ctrl+K)">⌘K</button>
-        <button id="tg" aria-label="Toggle theme">◐</button>
-      </div>
     </div>
   </header>
 
-  <main class="w" id="home">
+  <main id="top" class="wrap">
+    <!-- 2. Hero -->
     <div class="hero">
       <div>
-        <span class="tag"><i></i>open to data &amp; erp analyst roles</span>
-        <h1>Jeevanantham <em>R.</em></h1>
-        <div class="role">&gt;&gt;&gt; <span id="typed"></span></div>
-        <p class="lead">I turn raw marketplace data into verified decisions. Python, SQL, Power BI, and NetSuite ERP —
-          from messy settlement files to automated ETL pipelines and reconciliation dashboards.</p>
-        <div class="btns">
-          <a class="btn" href="#projects">See my work →</a>
-          <a class="btn g" href="assets/resume/Jeevanantham_R_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
-          <a class="btn g" href="#contact">Say hello</a>
+        <h1>Hi, I'm Jeevanantham</h1>
+        <p class="hero-role">Data Analyst | ERP Analyst</p>
+        <p class="hero-lead">I turn messy marketplace data into numbers finance teams can trust. 50,000+ daily
+          transactions reconciled into NetSuite.</p>
+        <div class="btn-row">
+          <a href="#projects" class="btn primary">View Projects</a>
+          <a href="assets/resume/Jeevanantham_R_Resume.pdf" class="btn" target="_blank" rel="noopener">Download
+            Resume</a>
+        </div>
+        <div class="hero-links">
+          <a href="https://github.com/Jeeva902529" target="_blank" rel="noopener">GitHub</a>
+          <span>·</span>
+          <a href="https://www.linkedin.com/in/jeevanantham-r-915514283" target="_blank" rel="noopener">LinkedIn</a>
+          <span>·</span>
+          <a href="mailto:Jeevanantham902529@gmail.com">Email</a>
         </div>
       </div>
-      <div class="plot">
-        <div class="bar">
-          <i></i><i></i><i></i><span>kmeans_live.ipynb</span>
-          <div class="plot-ctrl">
-            <button type="button" class="pk on" data-k="3">k=3</button>
-            <button type="button" class="pk" data-k="4">k=4</button>
-            <button type="button" class="pk" data-k="5">k=5</button>
-            <button type="button" class="pk" id="cv-reset" title="Reset clusters">↻</button>
-          </div>
+      <div class="hero-frame">
+        <img src="assets/projects/amazon/executive-overview.png"
+          alt="Power BI Executive Overview dashboard built from synthetic Amazon UK settlement data">
+        <div class="hero-cap">
+          <span>Power BI · Amazon Analytics Report</span>
+          <span>Synthetic Data</span>
         </div>
-        <canvas id="cv" aria-label="Interactive cluster visualization. Move the pointer to pull points and click to spawn new points."></canvas>
-        <div class="ft"><b>▶</b> move cursor to pull · click canvas to spawn points · <span id="cv-cnt">110 pts</span></div>
       </div>
     </div>
 
-    <section id="about" class="rv">
-      <div class="cell">
-        <div class="in">In [1]:</div>
-        <div class="box">
-          <div class="about-wrap">
-            <div>
-              <h2>Curious by nature. <em>Driven by data.</em></h2>
-              <p>Data &amp; ERP Analyst with a B.E. in Computer Science &amp; Engineering (2021–2025, CGPA 8.01) and
-                hands-on experience building production ETL pipelines and reconciliation systems.</p>
-              <p>I work across Amazon, Walmart, Target Plus, and Shopee marketplace data—automating CSV/Excel
-                ingestion, SQL stored-procedure transformations, NetSuite ERP integrations, and Power BI dashboards.</p>
-              <div class="code-wrap">
-                <button type="button" class="copy-btn" id="copy-profile">Copy</button>
-                <div class="code" id="profile-code"><span class="k">class</span> <span class="n">Jeevanantham</span>:
-    focus = <span class="s">"Data Analytics &amp; ERP ETL"</span>
-    code  = [<span class="s">"Python"</span>, <span class="s">"SQL"</span>, <span class="s">"PHP"</span>]
-    bi    = [<span class="s">"Power BI"</span>, <span class="s">"DAX"</span>, <span class="s">"Excel"</span>]
-    erp   = [<span class="s">"NetSuite"</span>, <span class="s">"Amazon"</span>, <span class="s">"Walmart"</span>, <span class="s">"Target+"</span>]
-    base  = <span class="s">"Bengaluru, India"</span></div>
-              </div>
+    <!-- 3. Impact Strip -->
+    <section class="impact reveal" aria-label="Impact metrics">
+      <div class="impact-grid">
+        <div class="stat">
+          <strong>50,000+</strong>
+          <span>daily transactions synced</span>
+        </div>
+        <div class="stat">
+          <strong>30+</strong>
+          <span>client accounts monitored</span>
+        </div>
+        <div class="stat">
+          <strong>4</strong>
+          <span>Shopee markets handled</span>
+        </div>
+        <div class="stat">
+          <strong>7+</strong>
+          <span>platforms integrated</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. About -->
+    <section id="about" class="reveal">
+      <div class="about-grid">
+        <div class="monogram" aria-hidden="true">
+          JR
+          <span>Bengaluru</span>
+        </div>
+        <div class="about-body">
+          <h2>About</h2>
+          <p>I am a Data &amp; ERP Analyst with a B.E. in Computer Science and Engineering (CGPA 8.01) and hands-on
+            experience building automated ETL pipelines and financial reconciliation workflows.</p>
+          <p>Day to day, I work with SQL, Python (Pandas), Power BI, and NetSuite ERP across Amazon, Walmart, Target
+            Plus, and Shopee feeds—turning raw settlement files into clean, auditable reporting.</p>
+          <span class="about-open">Open to Data Analyst / Business Analyst roles.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Featured Projects -->
+    <section id="projects" class="reveal">
+      <h2>Selected Work</h2>
+      <p class="sec-sub">Production-style ETL pipelines, financial reconciliation suites, and Power BI dashboards. All
+        screenshots use synthetic or anonymized data.</p>
+
+      <div class="proj-grid">
+        <!-- Card 1: Amazon -->
+        <article class="card">
+          <div class="card-img">
+            <img src="assets/projects/amazon/executive-overview.png"
+              alt="Amazon Data Analytics & BI Pipeline Power BI Executive Overview">
+          </div>
+          <div class="card-body">
+            <h3>Amazon Data Analytics &amp; BI Pipeline</h3>
+            <div class="card-stack">Python · MariaDB · Power BI · DAX</div>
+            <ul class="card-pbr">
+              <li><strong>Problem:</strong> Settlement data was messy and hard to track</li>
+              <li><strong>Built:</strong> 6-procedure ETL + 4-page Power BI report</li>
+              <li><strong>Result:</strong> 86.64% FBA share, fees and net totals at a glance</li>
+            </ul>
+            <div class="card-actions">
+              <button type="button" class="btn primary open-cs" data-cs="amazon">View Case Study</button>
+              <a href="https://github.com/Jeeva902529/amazon-data-analytics" class="btn" target="_blank"
+                rel="noopener">GitHub</a>
             </div>
-            <div class="etl-sim" aria-label="Interactive ETL and Reconciliation Simulator">
-              <div class="etl-head">
-                <div class="etl-dots"><i></i><i></i><i></i></div>
-                <span>pipeline_sim.py</span>
-                <span>interactive</span>
-              </div>
-              <div class="etl-tabs" role="tablist">
-                <button type="button" class="etl-tab on" data-sim="amazon" role="tab" aria-selected="true">Amazon ETL</button>
-                <button type="button" class="etl-tab" data-sim="walmart" role="tab" aria-selected="false">Walmart Recon</button>
-                <button type="button" class="etl-tab" data-sim="target" role="tab" aria-selected="false">Target Sync</button>
-              </div>
-              <div class="etl-body">
-                <div class="etl-ctrl">
-                  <button type="button" class="etl-run" id="etl-run">▶ Run Pipeline</button>
-                  <span class="etl-stat" id="etl-stat">status: <b>ready</b></span>
-                </div>
-                <div class="etl-prog"><span id="etl-bar"></span></div>
-                <div class="etl-log" id="etl-log">Click <b>▶ Run Pipeline</b> to simulate a live ETL &amp; reconciliation run...</div>
-                <div class="etl-kpis" id="etl-kpis">
-                  <div class="etl-kpi"><strong>6,428</strong><span>Final Rows</span></div>
-                  <div class="etl-kpi"><strong>5 SPs</strong><span>MariaDB ETL</span></div>
-                  <div class="etl-kpi"><strong>4 Pages</strong><span>Power BI</span></div>
-                </div>
-              </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Walmart -->
+        <article class="card">
+          <div class="card-img">
+            <img src="assets/projects/walmart/reconciliation-dashboard.png"
+              alt="Walmart vs NetSuite Reconciliation Suite discrepancy dashboard">
+          </div>
+          <div class="card-body">
+            <h3>Walmart vs NetSuite Reconciliation Suite</h3>
+            <div class="card-stack">PHP 8 · MySQL · PhpSpreadsheet</div>
+            <ul class="card-pbr">
+              <li><strong>Problem:</strong> Marketplace payouts and NetSuite GL drifted</li>
+              <li><strong>Built:</strong> 28-table, 9-SP schema + 3-way discrepancy UI</li>
+              <li><strong>Result:</strong> Flags variances &gt; $0.01 with ERP CSV export</li>
+            </ul>
+            <div class="card-actions">
+              <button type="button" class="btn primary open-cs" data-cs="walmart">View Case Study</button>
+              <a href="https://github.com/Jeeva902529/walmart-netsuite-reconciliation" class="btn" target="_blank"
+                rel="noopener">GitHub</a>
             </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Target Plus -->
+        <article class="card">
+          <div class="card-img">
+            <img src="assets/projects/target/target-sync-dashboard.png"
+              alt="Target Plus Order Sync Monitor live reconciliation dashboard">
+          </div>
+          <div class="card-body">
+            <h3>Target Plus Order Sync Monitor (LIVE)</h3>
+            <div class="card-stack">Python · MySQL · REST API · HTML</div>
+            <ul class="card-pbr">
+              <li><strong>Problem:</strong> Order sync mismatches went unnoticed across clients</li>
+              <li><strong>Built:</strong> Dynamic UNION ALL queries + Target API polling</li>
+              <li><strong>Result:</strong> Real-time DB vs API status reconciliation</li>
+            </ul>
+            <div class="card-actions">
+              <button type="button" class="btn primary open-cs" data-cs="target">View Case Study</button>
+              <a href="https://github.com/Jeeva902529/target-order-sync-reconciliation" class="btn" target="_blank"
+                rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="more-title">More projects</h3>
+      <div class="more-grid">
+        <div class="mini-card">
+          <h4>Online Restaurant Management System</h4>
+          <p>Full-stack restaurant ordering, menu, and operations web application built on the MERN stack (MongoDB,
+            Express.js, React.js, Node.js).</p>
+          <a href="https://github.com/Jeeva902529/Online-restaurant-management-system" target="_blank"
+            rel="noopener">View on GitHub →</a>
+        </div>
+        <div class="mini-card">
+          <h4>Online Course &amp; Voting Web Apps</h4>
+          <p>Full-stack web applications including a Course Selling Platform (React + Node) and a role-based Voting Web
+            Application (Django + Python).</p>
+          <a href="https://github.com/Jeeva902529/Course-selling-website" target="_blank" rel="noopener">View on GitHub
+            →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Skills -->
+    <section id="skills" class="reveal">
+      <h2>Skills</h2>
+      <p class="sec-sub">Core tools I use across data pipelines, reporting, and ERP reconciliation.</p>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Data &amp; SQL</h3>
+          <div class="chips">
+            <span class="chip">SQL</span>
+            <span class="chip">MySQL</span>
+            <span class="chip">MariaDB</span>
+            <span class="chip">Stored Procedures</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Python &amp; ETL</h3>
+          <div class="chips">
+            <span class="chip">Python</span>
+            <span class="chip">Pandas</span>
+            <span class="chip">Selenium</span>
+            <span class="chip">ETL Pipelines</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>BI</h3>
+          <div class="chips">
+            <span class="chip">Power BI</span>
+            <span class="chip">DAX</span>
+            <span class="chip">KPI Reporting</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>ERP &amp; Platforms</h3>
+          <div class="chips">
+            <span class="chip">NetSuite</span>
+            <span class="chip">Amazon</span>
+            <span class="chip">Walmart</span>
+            <span class="chip">Shopify</span>
+            <span class="chip">Shopee</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="skills" class="rv">
-      <div class="cell">
-        <div class="in o">Out [2]:</div>
-        <div>
-          <h2 style="margin:0 0 18px">The toolkit, <em>df.describe()</em></h2>
-          <div class="skills">
-            <div class="box">
-              <h3>01 · Programming &amp; Querying</h3>
-              <div class="chips">
-                <span class="chip">Python</span>
-                <span class="chip">SQL</span>
-                <span class="chip">PHP 8</span>
-                <span class="chip">JavaScript (ES6+)</span>
-                <span class="chip">C</span>
-              </div>
-            </div>
-            <div class="box">
-              <h3>02 · ETL &amp; Automation</h3>
-              <div class="chips">
-                <span class="chip">Pandas</span>
-                <span class="chip">Selenium</span>
-                <span class="chip">Stored Procedures</span>
-                <span class="chip">LOAD DATA INFILE</span>
-                <span class="chip">PhpSpreadsheet</span>
-                <span class="chip">CSV / Excel Pipelines</span>
-                <span class="chip">REST APIs</span>
-              </div>
-            </div>
-            <div class="box">
-              <h3>03 · BI &amp; Data Analytics</h3>
-              <div class="chips">
-                <span class="chip">Power BI</span>
-                <span class="chip">DAX</span>
-                <span class="chip">KPI Reporting</span>
-                <span class="chip">Data Cleaning</span>
-                <span class="chip">Data Validation</span>
-                <span class="chip">Reconciliation</span>
-                <span class="chip">Anomaly Detection</span>
-              </div>
-            </div>
-            <div class="box">
-              <h3>04 · ERP, Databases &amp; Web</h3>
-              <div class="chips">
-                <span class="chip">NetSuite ERP</span>
-                <span class="chip">MySQL</span>
-                <span class="chip">MariaDB</span>
-                <span class="chip">MongoDB</span>
-                <span class="chip">React.js</span>
-                <span class="chip">Node.js / Express</span>
-                <span class="chip">Git &amp; GitHub</span>
-              </div>
-            </div>
-          </div>
-          <div class="skill-match" id="skill-match">
-            <span>💡 Click any skill chip above to highlight matching projects.</span>
-          </div>
+    <!-- 8. Experience -->
+    <section id="experience" class="reveal">
+      <h2>Experience</h2>
+      <p class="sec-sub">Work history, education, and certifications.</p>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">Aug 2025 – Present</div>
+          <h3>Data &amp; ERP Analyst | Purplepatch Technology</h3>
+          <ul>
+            <li>Maintained ETL pipelines posting <strong>50,000+ daily transactions</strong> across Amazon, Walmart,
+              Target Plus, Shopee, Shopify, eBay, DSCO, and TikTok into NetSuite with monthly reconciliations.</li>
+            <li>Automated Target Plus monitoring comparing API feeds to MySQL tables for <strong>30+ clients</strong>
+              (5,000–20,000 records/day), catching invalid tracking numbers and incomplete orders.</li>
+            <li>Processed <strong>20,000–50,000 daily Walmart transactions</strong> into NetSuite and normalized
+              multilingual Shopee data across <strong>4 markets</strong> (SG, MY, TH, PH) using Python and Selenium.
+            </li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2021 – 2025</div>
+          <h3>B.E. Computer Science and Engineering — CGPA: 8.01</h3>
+          <p class="tl-edu">Theni Kammavar Sangam College of Technology · <strong>Certifications:</strong> Salesforce
+            Certified Administrator, Salesforce Certified Platform Developer · <strong>Internships:</strong> Phoenix
+            Softech (UI/UX, Jul 2024), Vinsup InfoTech (React JS, Jul 2023)</p>
         </div>
       </div>
     </section>
 
-    <section id="projects" class="rv">
-      <div class="cell">
-        <div class="in">In [3]:</div>
-        <div>
-          <h2 style="margin:0 0 18px">Projects with a <em>data-first</em> mindset</h2>
-          <div class="flt" role="group" aria-label="Filter projects by category">
-            <button type="button" class="fb on" data-cat="all" aria-pressed="true">All (6)</button>
-            <button type="button" class="fb" data-cat="data" aria-pressed="false">Data &amp; BI (1)</button>
-            <button type="button" class="fb" data-cat="erp" aria-pressed="false">ETL &amp; ERP (2)</button>
-            <button type="button" class="fb" data-cat="web" aria-pressed="false">Full-Stack Web (3)</button>
-          </div>
-          <div class="proj">
-            <article class="pc" data-cat="data"
-              data-images='["assets/projects/amazon/executive-overview.png","assets/projects/amazon/product-analysis.png","assets/projects/amazon/fulfilment-analysis.png","assets/projects/amazon/financial-analysis.png"]'>
-              <div class="pv pic">
-                <img src="assets/projects/amazon/executive-overview.png"
-                  alt="Amazon Data Analytics Power BI Executive Overview" loading="lazy">
-                <span class="cnt">4 pages</span>
-              </div>
-              <div class="pb">
-                <div class="st"><span>Data &amp; BI · Featured</span><span>Power BI + SQL</span></div>
-                <h3>Amazon Data Analytics &amp; BI Pipeline</h3>
-                <p>End-to-end Python &amp; MariaDB ETL pipeline (6 stored procedures) ingesting ~6,118 synthetic Amazon
-                  UK settlement rows into a 4-page Power BI report via MySQL ODBC.</p>
-                <div class="chips" style="margin-bottom:14px">
-                  <span class="chip">Python</span>
-                  <span class="chip">MariaDB</span>
-                  <span class="chip">Power BI</span>
-                  <span class="chip">DAX</span>
-                </div>
-                <div class="pb-acts">
-                  <button type="button" class="l open-gal">View dashboards (4) ↗</button>
-                  <a class="l alt" href="https://github.com/Jeeva902529/amazon-data-analytics" target="_blank"
-                    rel="noopener">GitHub repo ↗</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="pc" data-cat="erp"
-              data-images='["assets/projects/walmart/reconciliation-dashboard.png","assets/projects/walmart/category-summary-report.png","assets/projects/walmart/excel-upload-ui.png","assets/projects/walmart/settlement-export-runner.png"]'>
-              <div class="pv pic">
-                <img src="assets/projects/walmart/reconciliation-dashboard.png"
-                  alt="Walmart vs NetSuite Reconciliation Dashboard" loading="lazy">
-                <span class="cnt">4 screens</span>
-              </div>
-              <div class="pb">
-                <div class="st"><span>ETL &amp; ERP · Featured</span><span>PHP 8 + MySQL</span></div>
-                <h3>Walmart vs. NetSuite Reconciliation Suite</h3>
-                <p>Automated settlement reconciliation system ingesting Walmart &amp; NetSuite Excel reports via
-                  PhpSpreadsheet into a 28-table, 9-stored-procedure MySQL export pipeline.</p>
-                <div class="chips" style="margin-bottom:14px">
-                  <span class="chip">PHP 8</span>
-                  <span class="chip">MySQL</span>
-                  <span class="chip">Stored Procs</span>
-                  <span class="chip">NetSuite</span>
-                </div>
-                <div class="pb-acts">
-                  <button type="button" class="l open-gal">View screens (4) ↗</button>
-                  <a class="l alt" href="https://github.com/Jeeva902529/walmart-netsuite-reconciliation" target="_blank"
-                    rel="noopener">GitHub repo ↗</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="pc" data-cat="erp"
-              data-images='["assets/projects/target/target-sync-dashboard.png"]'>
-              <div class="pv pic">
-                <img src="assets/projects/target/target-sync-dashboard.png"
-                  alt="LIVE Target Order Sync Reconciliation Dashboard" loading="lazy">
-                <span class="cnt">1 screen</span>
-              </div>
-              <div class="pb">
-                <div class="st"><span>ETL &amp; ERP · Monitoring</span><span>Python + API</span></div>
-                <h3>LIVE Target Plus Order Sync Monitor</h3>
-                <p>Multi-tenant Python monitor running dynamic MySQL UNION ALL queries against Target Plus Seller Orders
-                  REST APIs to detect order acknowledgement and release mismatches in real time.</p>
-                <div class="chips" style="margin-bottom:14px">
-                  <span class="chip">Python</span>
-                  <span class="chip">MySQL</span>
-                  <span class="chip">REST API</span>
-                </div>
-                <div class="pb-acts">
-                  <button type="button" class="l open-gal">View dashboard ↗</button>
-                  <a class="l alt" href="https://github.com/Jeeva902529/target-order-sync-reconciliation"
-                    target="_blank" rel="noopener">GitHub repo ↗</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="pc" data-cat="web">
-              <div class="pv"><span>MERN</span></div>
-              <div class="pb">
-                <div class="st"><span>Full-Stack Web · Deployed</span><span>Vercel</span></div>
-                <h3>Online Restaurant Management System</h3>
-                <p>Multi-role restaurant ordering and operations platform with separate React + Vite customer and admin
-                  portals backed by a Node.js, Express, and MongoDB API.</p>
-                <div class="chips" style="margin-bottom:14px">
-                  <span class="chip">React</span>
-                  <span class="chip">Node.js</span>
-                  <span class="chip">Express</span>
-                  <span class="chip">MongoDB</span>
-                </div>
-                <div class="pb-acts">
-                  <a class="l" href="https://user-host-pb74.vercel.app" target="_blank" rel="noopener">User app ↗</a>
-                  <a class="l" href="https://admin-host.vercel.app" target="_blank" rel="noopener">Admin app ↗</a>
-                  <a class="l alt" href="https://github.com/Jeeva902529/Online-restaurant-management-system"
-                    target="_blank" rel="noopener">GitHub ↗</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="pc" data-cat="web">
-              <div class="pv two"><span>WEB</span></div>
-              <div class="pb">
-                <div class="st"><span>Full-Stack Web · UI</span><span>Frontend</span></div>
-                <h3>Online Course Learning Platform</h3>
-                <p>Responsive multi-course web interface covering Python, Java, C/C++, AI, Cloud, and UI Design with
-                  dedicated course pages, authentication views, and clean navigation.</p>
-                <div class="chips" style="margin-bottom:14px">
-                  <span class="chip">HTML5</span>
-                  <span class="chip">CSS3</span>
-                  <span class="chip">JavaScript</span>
-                </div>
-                <div class="pb-acts">
-                  <a class="l alt" href="https://github.com/Jeeva902529/Course-selling-website" target="_blank"
-                    rel="noopener">GitHub repo ↗</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="pc" data-cat="web">
-              <div class="pv three"><span>DJ</span></div>
-              <div class="pb">
-                <div class="st"><span>Full-Stack Web · Academic</span><span>Django</span></div>
-                <h3>Online Voting Web Application</h3>
-                <p>Web-based voting application built with the Python Django framework and responsive HTML templates to
-                  handle structured candidate management and vote tallying.</p>
-                <div class="chips" style="margin-bottom:14px">
-                  <span class="chip">Python</span>
-                  <span class="chip">Django</span>
-                  <span class="chip">HTML</span>
-                </div>
-                <div class="pb-acts">
-                  <a class="l alt"
-                    href="https://github.com/Jeeva902529/NM_JEEVANANTHAM.R_VOTING-WEB-APPLICATION-USING-DJANGO-FRAMEWORK"
-                    target="_blank" rel="noopener">GitHub repo ↗</a>
-                </div>
-              </div>
-            </article>
-          </div>
+    <!-- 9. Proof Row (SQL Queries) -->
+    <section id="proof" class="reveal">
+      <h2>SQL Proof</h2>
+      <p class="sec-sub">Representative SQL patterns from my ETL and multi-tenant reconciliation pipelines.</p>
+      <div class="proof-grid">
+        <div class="sql-card">
+          <div class="sql-head">Amazon Master ETL Pipeline <span>MariaDB SP</span></div>
+          <pre>CREATE PROCEDURE Amazon_ETL_Pipeline()
+BEGIN
+  CALL DATE_FORMATER();
+  CALL UPDATE_SKU_CUSTOMER();
+  CALL Staging_Data();
+  CALL Final_Data();
+  CALL Amazon_Dimension_Load();
+END;</pre>
         </div>
-      </div>
-    </section>
-
-    <section id="experience" class="rv">
-      <div class="cell">
-        <div class="in o">Out [4]:</div>
-        <div class="box">
-          <h2>Experience &amp; <em>education</em></h2><br>
-          <div class="tl">
-            <div class="ti">
-              <div class="d">AUG 2025 — PRESENT</div>
-              <h3>Data &amp; ERP Analyst | ETL &amp; Automation</h3>
-              <div class="o2">Purplepatch Technology</div>
-              <ul>
-                <li>Built and maintained ETL pipelines in Python, MySQL, and PHP syncing 50,000+ daily transactions across
-                  Amazon, Walmart, Target Plus, Shopee, Shopify, eBay, DSCO, and NetSuite ERP.</li>
-                <li>Created automated Target Plus sync monitoring across 30+ client accounts (5,000–20,000 records/day)
-                  and Power BI dashboards for Amazon brand profitability and lot tracking.</li>
-                <li>Processed 20,000–50,000 daily Walmart transactions into NetSuite ERP, ran monthly reconciliations,
-                  translated 4-market Shopee feeds, and automated FBA lookups with Selenium.</li>
-              </ul>
-            </div>
-            <div class="ti">
-              <div class="d">JUL 2024 — AUG 2024</div>
-              <h3>UI/UX Design Intern</h3>
-              <div class="o2">Phoenix Softech · Madurai, India</div>
-              <ul>
-                <li>Designed user-centered web wireframes and application flows while conducting usability reviews.</li>
-              </ul>
-            </div>
-            <div class="ti">
-              <div class="d">JAN 2024</div>
-              <h3>Full Stack Python Intern</h3>
-              <div class="o2">Phoenix Softech · Madurai, India</div>
-              <ul>
-                <li>Completed hands-on internship training in Full Stack Python web development and database integration.</li>
-              </ul>
-            </div>
-            <div class="ti">
-              <div class="d">JUL 2023</div>
-              <h3>React JS Intern</h3>
-              <div class="o2">Vinsup InfoTech · Madurai, India</div>
-              <ul>
-                <li>Built reusable React components and improved responsive UI performance.</li>
-              </ul>
-            </div>
-            <div class="ti">
-              <div class="d">2021 — 2025</div>
-              <h3>B.E. Computer Science &amp; Engineering</h3>
-              <div class="o2">Theni Kammavar Sangam College of Technology · CGPA 8.01 / 10</div>
-              <ul>
-                <li>Focused on databases, Python programming, and full-stack web engineering.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="certs" class="rv">
-      <div class="cell">
-        <div class="in">In [5]:</div>
-        <div>
-          <h2 style="margin:0 0 18px">Certifications &amp; <em>internships</em></h2>
-          <div class="certs">
-            <article class="ct" data-img="assets/certificates/phoenix-uiux-internship.jpg"
-              data-desc="Internship Training Certificate in UI/UX Design at Phoenix Softech, Madurai (17 Jul 2024 – 17 Aug 2024).">
-              <div class="ct-img">
-                <img src="assets/certificates/phoenix-uiux-internship.jpg"
-                  alt="Phoenix Softech UI/UX Design Internship Certificate" loading="lazy">
-              </div>
-              <div class="ct-b">
-                <small>Internship · Jul–Aug 2024</small>
-                <strong>UI/UX Design Internship</strong>
-                <span>Phoenix Softech, Madurai</span>
-                <div class="ct-acts">
-                  <button type="button" class="open-cert">View certificate ↗</button>
-                </div>
-              </div>
-            </article>
-
-            <article class="ct" data-img="assets/certificates/phoenix-python-internship.jpg"
-              data-desc="Internship Training Certificate in Full Stack Python at Phoenix Softech, Madurai (10 Jan 2024 – 24 Jan 2024).">
-              <div class="ct-img">
-                <img src="assets/certificates/phoenix-python-internship.jpg"
-                  alt="Phoenix Softech Full Stack Python Internship Certificate" loading="lazy">
-              </div>
-              <div class="ct-b">
-                <small>Internship · Jan 2024</small>
-                <strong>Full Stack Python Internship</strong>
-                <span>Phoenix Softech, Madurai</span>
-                <div class="ct-acts">
-                  <button type="button" class="open-cert">View certificate ↗</button>
-                </div>
-              </div>
-            </article>
-
-            <article class="ct" data-img="assets/certificates/vinsup-reactjs-internship.jpg"
-              data-desc="Certificate of Internship in ReactJS at Vinsup Infotech (P) Ltd. (10 Jul 2023 – 25 Jul 2023).">
-              <div class="ct-img">
-                <img src="assets/certificates/vinsup-reactjs-internship.jpg"
-                  alt="Vinsup Infotech ReactJS Internship Certificate" loading="lazy">
-              </div>
-              <div class="ct-b">
-                <small>Internship · Jul 2023</small>
-                <strong>ReactJS Internship</strong>
-                <span>Vinsup Infotech (P) Ltd.</span>
-                <div class="ct-acts">
-                  <button type="button" class="open-cert">View certificate ↗</button>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="rv">
-      <div class="cell">
-        <div class="in o">Out [6]:</div>
-        <div class="box">
-          <h2>Let's talk about <em>data.</em></h2>
-          <p>Open to Data Analyst, BI Analyst, Reporting Analyst, and ERP ETL roles.</p>
-          <div class="big"><a href="mailto:Jeevanantham902529@gmail.com">Jeevanantham902529@gmail.com</a></div>
-          <p style="margin-top:8px">+91 9363238173 · Bengaluru, India ·
-            <a href="https://www.linkedin.com/in/jeevanantham-r-915514283" target="_blank" rel="noopener"
-              style="color:var(--a)">LinkedIn ↗</a> ·
-            <a href="https://github.com/Jeeva902529" target="_blank" rel="noopener" style="color:var(--a)">GitHub ↗</a> ·
-            <a href="assets/resume/Jeevanantham_R_Resume.pdf" target="_blank" rel="noopener"
-              style="color:var(--a)">Resume PDF ↗</a>
-          </p>
-          <form id="cf">
-            <div class="fr">
-              <input id="n" name="name" placeholder="Your name" required>
-              <input id="e" name="email" type="email" placeholder="you@example.com" required>
-            </div>
-            <textarea id="m" name="message" placeholder="How can I help?" required></textarea>
-            <button id="cf-btn" class="btn" type="submit">Compose email →</button>
-            <small id="h" aria-live="polite" style="color:var(--mute);font-family:var(--m)">Opens your email app with
-              the message pre-filled.</small>
-          </form>
+        <div class="sql-card">
+          <div class="sql-head">Multi-Tenant Order Sync Check <span>MySQL</span></div>
+          <pre>SELECT 'store_01' AS client,
+  COUNT(DISTINCT CASE WHEN MarketPlace = 'Target'
+    AND PaymentStatus = 'Acked' THEN orderid END) AS acked,
+  COUNT(DISTINCT CASE WHEN MarketPlace = 'Target'
+    AND PaymentStatus = 'ReadyToShip' THEN orderid END) AS ready
+FROM store_01.vend_orders;</pre>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="w">
-      <span>© <span id="y"></span> Jeevanantham R.</span>
-      <a href="#home">↑ back to top</a>
+  <!-- 10. Contact / Footer -->
+  <footer id="contact">
+    <div class="wrap contact-box reveal">
+      <h2>Let's work together.</h2>
+      <a href="mailto:Jeevanantham902529@gmail.com" class="contact-email">Jeevanantham902529@gmail.com</a>
+      <div class="btn-row">
+        <a href="mailto:Jeevanantham902529@gmail.com" class="btn primary">Email me</a>
+        <a href="https://www.linkedin.com/in/jeevanantham-r-915514283" class="btn" target="_blank"
+          rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Jeeva902529" class="btn" target="_blank" rel="noopener">GitHub</a>
+        <a href="assets/resume/Jeevanantham_R_Resume.pdf" class="btn" target="_blank" rel="noopener">Resume ↓</a>
+      </div>
+      <p class="copy-note">© 2026 Jeevanantham R.</p>
     </div>
   </footer>
 
-  <div id="lb" class="lb" role="dialog" aria-modal="true" aria-labelledby="lb-t">
-    <div class="lb-box">
-      <div class="lb-hd">
-        <h3 id="lb-t">Gallery</h3>
-        <div class="lb-meta">
-          <span id="lb-cnt">1 / 1</span>
-          <button type="button" id="lb-x" class="lb-x" aria-label="Close gallery">×</button>
+  <!-- 6. Case Study Modal -->
+  <div class="modal-bd" id="cs-modal" role="dialog" aria-modal="true" aria-labelledby="cs-title">
+    <div class="modal">
+      <div class="modal-top">
+        <div>
+          <h3 id="cs-title">Case Study</h3>
+          <div class="card-stack" id="cs-stack" style="margin:4px 0 0"></div>
         </div>
+        <button type="button" class="modal-close" id="cs-close" aria-label="Close case study">×</button>
       </div>
-      <div class="lb-stage">
-        <button type="button" id="lb-prev" class="lb-nav lb-prev" aria-label="Previous image">←</button>
-        <img id="lb-img" src="" alt="">
-        <button type="button" id="lb-next" class="lb-nav lb-next" aria-label="Next image">→</button>
+      <p class="modal-meta" id="cs-overview"></p>
+      <div class="modal-stage">
+        <img id="cs-img" src="" alt="">
       </div>
-      <div id="lb-thumbs" class="lb-thumbs"></div>
-      <div class="lb-ft">
-        <p id="lb-desc"></p>
-        <span id="lb-cap" class="lb-cap"></span>
+      <div class="modal-thumbs" id="cs-thumbs"></div>
+      <div class="modal-grid">
+        <div class="modal-box"><strong>Problem</strong><span id="cs-problem"></span></div>
+        <div class="modal-box"><strong>Approach</strong><span id="cs-approach"></span></div>
+        <div class="modal-box"><strong>Result</strong><span id="cs-result"></span></div>
       </div>
+      <p class="modal-meta"><strong>Key learning:</strong> <span id="cs-learning"></span></p>
+      <div class="btn-row" style="margin-top:14px;margin-bottom:10px">
+        <a id="cs-github" href="#" class="btn primary" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </div>
+      <div class="modal-note">All data shown is synthetic or anonymized.</div>
     </div>
   </div>
-
-  <div id="cmdk-bd" role="dialog" aria-modal="true" aria-label="Command Palette">
-    <div class="cmdk">
-      <input type="text" class="cmdk-in" id="cmdk-in" placeholder="Type a command (e.g. amazon, walmart, theme, resume, email)...">
-      <div class="cmdk-list" id="cmdk-list"></div>
-    </div>
-  </div>
-  <div id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (() => {
-      const R = document.documentElement;
-      try { const t = localStorage.getItem('th'); if (t) R.dataset.theme = t } catch (_) { }
-      document.getElementById('tg').onclick = () => {
-        const dark = R.dataset.theme ? R.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
-        R.dataset.theme = dark ? 'light' : 'dark';
-        try { localStorage.setItem('th', R.dataset.theme) } catch (_) { }
-      };
-      document.getElementById('y').textContent = new Date().getFullYear();
-
-      // Typing animation
-      const roles = ['data_analyst()', 'etl_developer()', 'bi_engineer()', 'netsuite_reconciler()', 'full_stack_dev()'];
-      const el = document.getElementById('typed');
-      let ri = 0, ci = 0, del = false;
-      (function tick() {
-        const w = roles[ri];
-        el.textContent = w.slice(0, ci);
-        if (!del && ci === w.length) { del = true; return setTimeout(tick, 1400) }
-        if (del && ci === 0) { del = false; ri = (ri + 1) % roles.length }
-        ci += del ? -1 : 1;
-        setTimeout(tick, del ? 35 : 80);
-      })();
-
-      // Scroll reveal + active nav tracking
-      const io = new IntersectionObserver(es => es.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('v'); io.unobserve(e.target) }
-      }), { threshold: .1 });
-      document.querySelectorAll('.rv').forEach(x => io.observe(x));
-
-      const ls = [...document.querySelectorAll('.links a')];
-      const so = new IntersectionObserver(es => es.forEach(e => {
-        if (e.isIntersecting) ls.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id))
-      }), { rootMargin: '-40% 0px -55% 0px' });
-      document.querySelectorAll('main,section[id]').forEach(s => so.observe(s));
-
-      // Interactive k-means canvas (k=3/4/5, click-to-spawn, reset)
-      const cv = document.getElementById('cv'), cx = cv.getContext('2d'), cvCnt = document.getElementById('cv-cnt');
-      let W, H, mx = null, my = null, K = 3;
-      const cols = ['#ff7a45', '#7b96ff', '#37d596', '#ffd166', '#e06cff'];
-      const resize = () => {
-        const d = devicePixelRatio || 1;
-        W = cv.clientWidth; H = cv.clientHeight;
-        cv.width = W * d; cv.height = H * d;
-        cx.setTransform(d, 0, 0, d, 0, 0);
-      };
-      resize();
-      addEventListener('resize', resize);
-      let P = [], C = [];
-      function initKmeans(k) {
-        K = k;
-        P = Array.from({ length: 110 }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, c: 0 }));
-        C = Array.from({ length: K }, (_, i) => ({ x: W * (.18 + .64 * (i / Math.max(1, K - 1))), y: H * (.28 + .44 * (i % 2)) }));
-        if (cvCnt) cvCnt.textContent = P.length + ' pts';
-      }
-      initKmeans(3);
-      cv.addEventListener('pointermove', e => {
-        const r = cv.getBoundingClientRect();
-        mx = e.clientX - r.left; my = e.clientY - r.top;
-      });
-      cv.addEventListener('pointerleave', () => { mx = null });
-      cv.addEventListener('click', e => {
-        const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-        for (let i = 0; i < 10; i++) {
-          P.push({ x: Math.max(10, Math.min(W - 10, x + (Math.random() - .5) * 34)), y: Math.max(10, Math.min(H - 10, y + (Math.random() - .5) * 34)), vx: (Math.random() - .5) * 2, vy: (Math.random() - .5) * 2, c: 0 });
-        }
-        if (P.length > 260) P.splice(0, P.length - 260);
-        if (cvCnt) cvCnt.textContent = P.length + ' pts';
-      });
-      document.querySelectorAll('.pk[data-k]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.pk[data-k]').forEach(x => x.classList.toggle('on', x === btn));
-          initKmeans(Number(btn.dataset.k));
-        });
-      });
-      const cvReset = document.getElementById('cv-reset');
-      if (cvReset) cvReset.addEventListener('click', () => initKmeans(K));
-      const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-      function step() {
-        for (const p of P) {
-          p.vx += (Math.random() - .5) * .08;
-          p.vy += (Math.random() - .5) * .08;
-          if (mx !== null) {
-            const dx = mx - p.x, dy = my - p.y, d = Math.hypot(dx, dy) + 1;
-            if (d < 140) { p.vx += dx / d * .25; p.vy += dy / d * .25 }
+      // Soft fade-in on scroll
+      const items = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
           }
-          p.vx *= .94; p.vy *= .94; p.x += p.vx; p.y += p.vy;
-          if (p.x < 8 || p.x > W - 8) p.vx *= -1;
-          if (p.y < 8 || p.y > H - 8) p.vy *= -1;
-          let b = 1e9;
-          C.forEach((c, i) => {
-            const d = (c.x - p.x) ** 2 + (c.y - p.y) ** 2;
-            if (d < b) { b = d; p.c = i }
-          });
-        }
-        C = C.map((c, i) => {
-          const m = P.filter(p => p.c === i);
-          if (!m.length) return c;
-          return {
-            x: c.x + (m.reduce((a, p) => a + p.x, 0) / m.length - c.x) * .08,
-            y: c.y + (m.reduce((a, p) => a + p.y, 0) / m.length - c.y) * .08
-          };
         });
-        cx.clearRect(0, 0, W, H);
-        cx.strokeStyle = '#ffffff10'; cx.lineWidth = 1;
-        for (let x = 0; x < W; x += 40) { cx.beginPath(); cx.moveTo(x, 0); cx.lineTo(x, H); cx.stroke() }
-        for (let y = 0; y < H; y += 40) { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(W, y); cx.stroke() }
-        for (const p of P) {
-          const c = C[p.c];
-          cx.strokeStyle = cols[p.c] + '30';
-          cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(c.x, c.y); cx.stroke();
-          cx.fillStyle = cols[p.c];
-          cx.beginPath(); cx.arc(p.x, p.y, 3.2, 0, 7); cx.fill();
-        }
-        C.forEach((c, i) => {
-          cx.strokeStyle = cols[i]; cx.lineWidth = 2.5;
-          cx.beginPath();
-          cx.moveTo(c.x - 9, c.y - 9); cx.lineTo(c.x + 9, c.y + 9);
-          cx.moveTo(c.x + 9, c.y - 9); cx.lineTo(c.x - 9, c.y + 9);
-          cx.stroke(); cx.lineWidth = 1;
-        });
-        if (!reduce) requestAnimationFrame(step);
-      }
-      step();
+      }, { threshold: 0.08 });
+      items.forEach(el => io.observe(el));
 
-      // Static mailto contact form
-      const cf = document.getElementById('cf'), cfHint = document.getElementById('h');
-      cf.addEventListener('submit', e => {
-        e.preventDefault();
-        const name = document.getElementById('n').value.trim();
-        const email = document.getElementById('e').value.trim();
-        const msg = document.getElementById('m').value.trim();
-        const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${msg}`);
-        window.location.href = `mailto:Jeevanantham902529@gmail.com?subject=${subject}&body=${body}`;
-        cfHint.style.color = 'var(--c)';
-        cfHint.textContent = 'Opening your email client with the draft message...';
-      });
-
-      // Project category filters
-      const fbs = [...document.querySelectorAll('.fb')], pcs = [...document.querySelectorAll('.pc[data-cat]')];
-      fbs.forEach(b => b.addEventListener('click', () => {
-        fbs.forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)) });
-        const cat = b.dataset.cat;
-        pcs.forEach(c => { c.hidden = cat !== 'all' && c.dataset.cat !== cat });
-      }));
-
-      // Lightbox gallery
-      const lb = document.getElementById('lb'), lbT = document.getElementById('lb-t'), lbImg = document.getElementById('lb-img'),
-        lbCnt = document.getElementById('lb-cnt'), lbTh = document.getElementById('lb-thumbs'), lbDesc = document.getElementById('lb-desc'),
-        lbCap = document.getElementById('lb-cap'), lbPrev = document.getElementById('lb-prev'), lbNext = document.getElementById('lb-next'),
-        lbX = document.getElementById('lb-x');
-      let imgs = [], idx = 0, lastFocus = null;
-      const fmt = p => p.split('/').pop().replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
-      function renderLb() {
-        const src = imgs[idx] || '';
-        lbImg.src = src; lbImg.alt = lbT.textContent + ' — ' + fmt(src);
-        lbCnt.textContent = (idx + 1) + ' / ' + imgs.length;
-        lbCap.textContent = fmt(src);
-        const multi = imgs.length > 1;
-        lbPrev.hidden = !multi; lbNext.hidden = !multi; lbTh.hidden = !multi;
-        lbTh.innerHTML = '';
-        if (multi) {
-          imgs.forEach((s, i) => {
-            const btn = document.createElement('button');
-            btn.type = 'button'; btn.className = 'lb-th' + (i === idx ? ' on' : '');
-            btn.setAttribute('aria-label', 'Show ' + fmt(s));
-            const ti = document.createElement('img'); ti.src = s; ti.alt = '';
-            btn.appendChild(ti);
-            btn.addEventListener('click', () => { idx = i; renderLb() });
-            lbTh.appendChild(btn);
-          });
-        }
-      }
-      function openLb(title, list, desc, trigger) {
-        if (!list.length) return;
-        lastFocus = trigger || document.activeElement;
-        imgs = list; idx = 0; lbT.textContent = title; lbDesc.textContent = desc || '';
-        renderLb(); lb.classList.add('on'); document.body.style.overflow = 'hidden'; lbX.focus();
-      }
-      function closeLb() {
-        lb.classList.remove('on'); document.body.style.overflow = '';
-        if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
-      }
-      document.querySelectorAll('.pc[data-images]').forEach(card => {
-        const list = JSON.parse(card.dataset.images || '[]');
-        const title = card.querySelector('h3').textContent;
-        const desc = card.querySelector('p').textContent;
-        card.querySelectorAll('.pv.pic, .open-gal').forEach(el => {
-          el.addEventListener('click', () => openLb(title, list, desc, el));
-        });
-      });
-      document.querySelectorAll('.ct[data-img]').forEach(card => {
-        const list = [card.dataset.img];
-        const title = card.querySelector('strong').textContent;
-        const desc = card.dataset.desc || '';
-        card.querySelectorAll('.ct-img, .open-cert').forEach(el => {
-          el.addEventListener('click', () => openLb(title, list, desc, el));
-        });
-      });
-      lbPrev.addEventListener('click', () => { idx = (idx - 1 + imgs.length) % imgs.length; renderLb() });
-      lbNext.addEventListener('click', () => { idx = (idx + 1) % imgs.length; renderLb() });
-      lbX.addEventListener('click', closeLb);
-      lb.addEventListener('click', e => { if (e.target === lb) closeLb() });
-      document.addEventListener('keydown', e => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          openCmdk();
-          return;
-        }
-        if (!lb.classList.contains('on')) return;
-        if (e.key === 'Escape') closeLb();
-        else if (e.key === 'ArrowLeft' && imgs.length > 1) { idx = (idx - 1 + imgs.length) % imgs.length; renderLb() }
-        else if (e.key === 'ArrowRight' && imgs.length > 1) { idx = (idx + 1) % imgs.length; renderLb() }
-      });
-
-      // Toast helper
-      const toast = document.getElementById('toast');
-      let toastTimer;
-      function showToast(msg) {
-        toast.textContent = msg;
-        toast.classList.add('on');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove('on'), 2200);
-      }
-
-      // Scroll progress bar
-      const prog = document.getElementById('scroll-prog');
-      const updProg = () => {
-        const max = document.documentElement.scrollHeight - innerHeight;
-        prog.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
-      };
-      addEventListener('scroll', updProg, { passive: true });
-      updProg();
-
-      // Copy profile code button
-      const copyBtn = document.getElementById('copy-profile');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', () => {
-          const txt = document.getElementById('profile-code').innerText;
-          navigator.clipboard?.writeText(txt).then(() => showToast('Copied Jeevanantham class!')).catch(() => showToast('Copy ready'));
-        });
-      }
-
-      // Interactive ETL Simulator
-      const SIMS = {
+      // Case studies data
+      const CASES = {
         amazon: {
-          kpis: [['6,428', 'Final Rows'], ['5 SPs', 'MariaDB ETL'], ['4 Pages', 'Power BI']],
-          logs: [
-            ['inf', '> py 01_data_Import.py --db Amazon_data_Analysis'],
-            ['ok',  '✓ LOAD DATA LOCAL INFILE: 6,118 raw rows ingested'],
-            ['inf', '> CALL Amazon_ETL_Pipeline() [DATE_FORMATER → Staging_Data]'],
-            ['ok',  '✓ Normalized deferred orders & rebuilt 3 dimension tables'],
-            ['ok',  '✓ Final_data ready: 6,428 rows | 127K sales | 4 BI pages']
+          title: 'Amazon Data Analytics & BI Pipeline',
+          stack: 'Python · MariaDB · Stored Procedures · Power BI · DAX',
+          overview: 'End-to-end analytics pipeline ingesting ~6,118 synthetic Amazon UK settlement rows into MariaDB, transforming them via 6 stored procedures, and visualizing performance across a 4-page Power BI report.',
+          problem: 'Raw Amazon settlement CSVs mix orders, refunds, deferred transactions, and multi-fee buckets, making SKU profitability and FBA vs FBM shares difficult to track.',
+          approach: 'Automated CSV ingestion with Python (LOAD DATA LOCAL INFILE), built a 6-procedure MariaDB ETL pipeline (DATE_FORMATER, UPDATE_SKU_CUSTOMER, Staging_Data, Final_Data, Amazon_Dimension_Load), and connected Power BI via ODBC.',
+          result: 'Delivered a 4-page Power BI report (Executive, Product, Fulfilment, Financial) surfacing 48K net total, 4,280 settled orders, 86.64% FBA share, and -79.25K in fees/adjustments.',
+          learning: 'Repeated order_id values are valid across multiple settlement dates and transaction types—deduplicating blindly on order_id would drop real financial adjustments.',
+          github: 'https://github.com/Jeeva902529/amazon-data-analytics',
+          images: [
+            ['assets/projects/amazon/executive-overview.png', 'Executive Overview'],
+            ['assets/projects/amazon/product-analysis.png', 'Product Analysis'],
+            ['assets/projects/amazon/fulfilment-analysis.png', 'Fulfilment Analysis'],
+            ['assets/projects/amazon/financial-analysis.png', 'Financial Analysis']
           ]
         },
         walmart: {
-          kpis: [['0.19%', 'Variance'], ['2 Sources', 'Repo vs NS'], ['PHP + Py', 'Pipeline']],
-          logs: [
-            ['inf', '> Reading Reports_Repository.csv & NS.csv'],
-            ['ok',  '✓ Parsed settlement categories across US/UK/EU/CA/Global'],
-            ['wrn', '! Flagged 12 rounding deltas in freight & fee buckets'],
-            ['ok',  '✓ Generated Summary.csv & 2-tab Excel reconciliation report']
+          title: 'Walmart vs NetSuite Reconciliation Suite',
+          stack: 'PHP 8 · MySQL · Stored Procedures · PhpSpreadsheet',
+          overview: 'Automated marketplace-to-ERP reconciliation application comparing Walmart settlement repository files against NetSuite general ledger exports across WFS and Seller-Fulfilled channels.',
+          problem: 'Manual spreadsheet checks between Walmart payouts and NetSuite GL took hours and missed small fee or refund variances across channels.',
+          approach: 'Designed a 28-table, 9-stored-procedure MySQL schema with transactional PDO batch inserts and a 3-way discrepancy dashboard (Sale, Refund, Other) with NetSuite-ready CSV export.',
+          result: 'Automatically flags missing orders and variances over $0.01 across settlement categories, producing audit-ready Excel and CSV reconciliation reports.',
+          learning: 'Separating Sale, Refund, and Other fee buckets before comparing against NetSuite makes root-cause investigation dramatically faster for finance teams.',
+          github: 'https://github.com/Jeeva902529/walmart-netsuite-reconciliation',
+          images: [
+            ['assets/projects/walmart/reconciliation-dashboard.png', '3-Way Discrepancy Dashboard'],
+            ['assets/projects/walmart/category-summary-report.png', 'Category Summary Report'],
+            ['assets/projects/walmart/excel-upload-ui.png', 'Excel Upload Interface'],
+            ['assets/projects/walmart/settlement-export-runner.png', 'Settlement Export Runner']
           ]
         },
         target: {
-          kpis: [['60s', 'Auto Poll'], ['Target+', 'API Sync'], ['LIVE', 'HTML UI']],
-          logs: [
-            ['inf', '> Polling Target Plus order_status_counts API...'],
-            ['ok',  '✓ Queried MySQL vend_orders (Acked & ReadyToShip)'],
-            ['ok',  '✓ Matched Acked ↔ UNSHIPPED & ReadyToShip ↔ RELEASED'],
-            ['ok',  '✓ Updated target_sync_reconciliation.html dashboard']
+          title: 'Target Plus Order Sync Monitor (LIVE)',
+          stack: 'Python · MySQL · REST API · HTML',
+          overview: 'Multi-tenant reconciliation monitor comparing internal MySQL storefront order statuses against live Target Plus REST API order counts on a recurring schedule.',
+          problem: 'Order status sync delays or API errors between storefront databases and Target Plus could leave orders stuck without timely visibility.',
+          approach: 'Built dynamic UNION ALL MySQL queries across tenant schemas, polled Target Plus order_status_counts endpoints in Python, and generated an auto-refreshing HTML status dashboard.',
+          result: 'Surfaces Acked vs UNSHIPPED and ReadyToShip vs RELEASED_FOR_SHIPMENT mismatches plus HTTP/DB errors in real time.',
+          learning: 'Mapping internal ERP payment/fulfilment states explicitly to marketplace API statuses prevents false-positive alerts during normal order transitions.',
+          github: 'https://github.com/Jeeva902529/target-order-sync-reconciliation',
+          images: [
+            ['assets/projects/target/target-sync-dashboard.png', 'Live Order Sync Dashboard']
           ]
         }
       };
-      let activeSim = 'amazon', simRunning = false;
-      const etlLog = document.getElementById('etl-log'), etlBar = document.getElementById('etl-bar'),
-        etlStat = document.getElementById('etl-stat'), etlRun = document.getElementById('etl-run'),
-        etlKpis = document.getElementById('etl-kpis');
-      function renderSimKpis(key) {
-        etlKpis.innerHTML = SIMS[key].kpis.map(([v, l]) => `<div class="etl-kpi"><strong>${v}</strong><span>${l}</span></div>`).join('');
-      }
-      document.querySelectorAll('.etl-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-          if (simRunning) return;
-          activeSim = tab.dataset.sim;
-          document.querySelectorAll('.etl-tab').forEach(t => {
-            const on = t === tab;
-            t.classList.toggle('on', on);
-            t.setAttribute('aria-selected', String(on));
-          });
-          etlBar.style.width = '0%';
-          etlStat.innerHTML = 'status: <b>ready</b>';
-          etlLog.innerHTML = 'Click <b>▶ Run Pipeline</b> to simulate <b>' + tab.textContent + '</b>...';
-          renderSimKpis(activeSim);
+
+      const modal = document.getElementById('cs-modal');
+      const csTitle = document.getElementById('cs-title');
+      const csStack = document.getElementById('cs-stack');
+      const csOverview = document.getElementById('cs-overview');
+      const csImg = document.getElementById('cs-img');
+      const csThumbs = document.getElementById('cs-thumbs');
+      const csProblem = document.getElementById('cs-problem');
+      const csApproach = document.getElementById('cs-approach');
+      const csResult = document.getElementById('cs-result');
+      const csLearning = document.getElementById('cs-learning');
+      const csGithub = document.getElementById('cs-github');
+      const csClose = document.getElementById('cs-close');
+      let lastTrigger = null;
+
+      function setImage(images, index) {
+        const [src, label] = images[index];
+        csImg.src = src;
+        csImg.alt = csTitle.textContent + ' — ' + label;
+        csThumbs.querySelectorAll('.modal-th').forEach((btn, i) => {
+          btn.classList.toggle('on', i === index);
         });
+      }
+
+      function openCaseStudy(key, trigger) {
+        const data = CASES[key];
+        if (!data) return;
+        lastTrigger = trigger || document.activeElement;
+        csTitle.textContent = data.title;
+        csStack.textContent = data.stack;
+        csOverview.textContent = data.overview;
+        csProblem.textContent = data.problem;
+        csApproach.textContent = data.approach;
+        csResult.textContent = data.result;
+        csLearning.textContent = data.learning;
+        csGithub.href = data.github;
+
+        csThumbs.innerHTML = '';
+        csThumbs.style.display = data.images.length > 1 ? 'flex' : 'none';
+        data.images.forEach(([src, label], i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'modal-th' + (i === 0 ? ' on' : '');
+          btn.setAttribute('aria-label', 'Show ' + label);
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = '';
+          btn.appendChild(img);
+          btn.addEventListener('click', () => setImage(data.images, i));
+          csThumbs.appendChild(btn);
+        });
+
+        setImage(data.images, 0);
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        csClose.focus();
+      }
+
+      function closeCaseStudy() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus();
+        }
+      }
+
+      document.querySelectorAll('.open-cs').forEach(btn => {
+        btn.addEventListener('click', () => openCaseStudy(btn.dataset.cs, btn));
       });
-      if (etlRun) {
-        etlRun.addEventListener('click', () => {
-          if (simRunning) return;
-          simRunning = true;
-          etlRun.disabled = true;
-          etlLog.innerHTML = '';
-          etlBar.style.width = '0%';
-          etlStat.innerHTML = 'status: <b style="color:#ffbd2e">running</b>';
-          const steps = SIMS[activeSim].logs;
-          steps.forEach(([cls, line], i) => {
-            setTimeout(() => {
-              const div = document.createElement('div');
-              div.className = cls;
-              div.textContent = line;
-              etlLog.appendChild(div);
-              etlLog.scrollTop = etlLog.scrollHeight;
-              etlBar.style.width = Math.round(((i + 1) / steps.length) * 100) + '%';
-              if (i === steps.length - 1) {
-                simRunning = false;
-                etlRun.disabled = false;
-                etlStat.innerHTML = 'status: <b>verified</b>';
-              }
-            }, i * 360);
-          });
-        });
-      }
-
-      // Interactive skill chips -> project cross-highlight
-      const skillMatch = document.getElementById('skill-match');
-      const chips = [...document.querySelectorAll('#skills .chip')];
-      chips.forEach(ch => {
-        ch.addEventListener('click', () => {
-          const already = ch.classList.contains('on');
-          chips.forEach(x => x.classList.remove('on'));
-          if (already) {
-            skillMatch.innerHTML = '<span>💡 Click any skill chip above to highlight matching projects.</span>';
-            return;
-          }
-          ch.classList.add('on');
-          const key = ch.textContent.trim().toLowerCase().split(' ')[0].replace(/[^a-z0-9]/g, '');
-          const hits = pcs.filter(c => c.textContent.toLowerCase().includes(key));
-          if (!hits.length) {
-            skillMatch.innerHTML = `<span>🔍 <b>${ch.textContent}</b> — Core toolkit skill used across daily workflows.</span>`;
-            return;
-          }
-          skillMatch.innerHTML = `<span>🎯 Used in (${hits.length}):</span>` + hits.map((c, i) => {
-            const title = c.querySelector('h3').textContent;
-            return `<a href="#projects" data-hit="${i}">${title}</a>`;
-          }).join('');
-          skillMatch.querySelectorAll('a[data-hit]').forEach(a => {
-            a.addEventListener('click', () => {
-              document.querySelector('.fb[data-cat="all"]')?.click();
-              const target = hits[Number(a.dataset.hit)];
-              setTimeout(() => {
-                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                target.style.boxShadow = '0 0 0 3px var(--a)';
-                setTimeout(() => target.style.boxShadow = '', 1400);
-              }, 80);
-            });
-          });
-        });
+      csClose.addEventListener('click', closeCaseStudy);
+      modal.addEventListener('click', e => {
+        if (e.target === modal) closeCaseStudy();
       });
-
-      // Subtle 3D tilt on project & certificate cards
-      if (!reduce) {
-        document.querySelectorAll('.pc, .ct').forEach(card => {
-          card.addEventListener('pointermove', e => {
-            const r = card.getBoundingClientRect();
-            const dx = (e.clientX - r.left) / r.width - .5;
-            const dy = (e.clientY - r.top) / r.height - .5;
-            card.style.transform = `perspective(700px) rotateX(${(-dy * 4).toFixed(2)}deg) rotateY(${(dx * 4).toFixed(2)}deg) translateY(-2px)`;
-          });
-          card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-        });
-      }
-
-      // Command Palette (Ctrl+K / Cmd+K)
-      const cmdkBd = document.getElementById('cmdk-bd'), cmdkIn = document.getElementById('cmdk-in'),
-        cmdkList = document.getElementById('cmdk-list'), cmdkOpen = document.getElementById('cmdk-open');
-      const CMDS = [
-        { label: 'Go to About & ETL Simulator', tag: '#about', run: () => location.hash = '#about' },
-        { label: 'Go to Skills Matrix', tag: '#skills', run: () => location.hash = '#skills' },
-        { label: 'Go to Projects', tag: '#projects', run: () => location.hash = '#projects' },
-        { label: 'Filter: Data & BI Projects', tag: 'filter', run: () => { location.hash = '#projects'; document.querySelector('.fb[data-cat="bi"]')?.click(); } },
-        { label: 'Filter: ETL & ERP Projects', tag: 'filter', run: () => { location.hash = '#projects'; document.querySelector('.fb[data-cat="etl"]')?.click(); } },
-        { label: 'Filter: Full-Stack Web Projects', tag: 'filter', run: () => { location.hash = '#projects'; document.querySelector('.fb[data-cat="web"]')?.click(); } },
-        { label: 'Go to Experience', tag: '#experience', run: () => location.hash = '#experience' },
-        { label: 'Go to Certificates', tag: '#certs', run: () => location.hash = '#certs' },
-        { label: 'Toggle Light / Dark Theme', tag: 'theme', run: () => document.getElementById('tg').click() },
-        { label: 'Open Resume PDF', tag: 'pdf', run: () => window.open('assets/resume/Jeevanantham_R_Resume.pdf', '_blank', 'noopener') },
-        { label: 'Copy Email (Jeevanantham902529@gmail.com)', tag: 'copy', run: () => navigator.clipboard?.writeText('Jeevanantham902529@gmail.com').then(() => showToast('Email copied to clipboard!')) }
-      ];
-      let cmdIdx = 0, filteredCmds = CMDS;
-      function renderCmdk() {
-        const q = cmdkIn.value.trim().toLowerCase();
-        filteredCmds = CMDS.filter(c => c.label.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q));
-        cmdIdx = Math.min(cmdIdx, Math.max(0, filteredCmds.length - 1));
-        cmdkList.innerHTML = filteredCmds.map((c, i) =>
-          `<button type="button" class="cmdk-item${i === cmdIdx ? ' act' : ''}" data-ci="${i}"><span>${c.label}</span><span>${c.tag}</span></button>`
-        ).join('') || '<div style="padding:12px;font:500 .8rem var(--m);color:var(--mute)">No matching commands</div>';
-        cmdkList.querySelectorAll('.cmdk-item').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const item = filteredCmds[Number(btn.dataset.ci)];
-            closeCmdk();
-            item?.run();
-          });
-        });
-      }
-      function openCmdk() { cmdkBd.classList.add('on'); cmdkIn.value = ''; cmdIdx = 0; renderCmdk(); cmdkIn.focus(); }
-      function closeCmdk() { cmdkBd.classList.remove('on'); }
-      if (cmdkOpen) cmdkOpen.addEventListener('click', openCmdk);
-      cmdkBd.addEventListener('click', e => { if (e.target === cmdkBd) closeCmdk(); });
-      cmdkIn.addEventListener('input', () => { cmdIdx = 0; renderCmdk(); });
-      cmdkIn.addEventListener('keydown', e => {
-        if (e.key === 'Escape') closeCmdk();
-        else if (e.key === 'ArrowDown') { e.preventDefault(); cmdIdx = (cmdIdx + 1) % Math.max(1, filteredCmds.length); renderCmdk(); }
-        else if (e.key === 'ArrowUp') { e.preventDefault(); cmdIdx = (cmdIdx - 1 + Math.max(1, filteredCmds.length)) % Math.max(1, filteredCmds.length); renderCmdk(); }
-        else if (e.key === 'Enter' && filteredCmds[cmdIdx]) { e.preventDefault(); const item = filteredCmds[cmdIdx]; closeCmdk(); item.run(); }
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) {
+          closeCaseStudy();
+        }
       });
     })();
   </script>
