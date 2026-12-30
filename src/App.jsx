@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { MotionConfig } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import {
   ArrowUpRight,
   Check,
@@ -37,6 +37,10 @@ export default function App() {
 
   const projectsSectionRef = useRef(null);
   const projectsTrackRef = useRef(null);
+  const expSectionRef = useRef(null);
+  const expBeamRef = useRef(null);
+  const expCardRefs = useRef([]);
+  const xlBoxRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setHeaderSolid(window.scrollY > 60);
@@ -72,6 +76,73 @@ export default function App() {
 
     ScrollTrigger.refresh();
 
+    return () => ctx.revert();
+  }, []);
+
+  // Scroll-scrubbed Experience timeline & XL Skills workbook animation
+  useEffect(() => {
+    const section = expSectionRef.current;
+    const beam = expBeamRef.current;
+    const cards = expCardRefs.current.filter(Boolean);
+    const xlBox = xlBoxRef.current;
+    if (!section) return;
+
+    const ctx = gsap.context(() => {
+      if (beam) {
+        gsap.fromTo(
+          beam,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 75%",
+              end: "bottom 65%",
+              scrub: 0.5,
+            },
+          }
+        );
+      }
+
+      cards.forEach((card) => {
+        gsap.fromTo(
+          card,
+          { y: 24, borderColor: "rgba(243, 239, 230, 0.1)" },
+          {
+            y: 0,
+            borderColor: "rgba(212, 175, 55, 0.45)",
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 85%",
+              end: "top 55%",
+              scrub: 0.4,
+            },
+          }
+        );
+      });
+
+      if (xlBox) {
+        gsap.fromTo(
+          xlBox,
+          { clipPath: "inset(8% 4% 8% 4%)", scale: 0.96 },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            scale: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: xlBox,
+              start: "top 85%",
+              end: "top 45%",
+              scrub: 0.5,
+            },
+          }
+        );
+      }
+    }, section);
+
+    ScrollTrigger.refresh();
     return () => ctx.revert();
   }, []);
 
@@ -334,8 +405,12 @@ export default function App() {
         {/* STEP 3.4: Scroll-Scrubbed ERP/ETL Video Canvas after Selected projects */}
         <ScrollPipelineCanvas />
 
-        {/* STEP 3.5: Experience and Skills */}
-        <section id="experience" className="border-t border-[#f3efe6]/10 bg-[#060d18] py-20 px-5 sm:px-6 lg:px-10">
+        {/* STEP 3.5: Experience and Skills (Scroll-scrubbed timeline + animated XL workbook) */}
+        <section
+          id="experience"
+          ref={expSectionRef}
+          className="border-t border-[#f3efe6]/10 bg-[#060d18] py-20 px-5 sm:px-6 lg:px-10"
+        >
           <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-12">
             <div className="min-w-0 lg:col-span-6">
               <Eyebrow>Career</Eyebrow>
@@ -343,10 +418,23 @@ export default function App() {
                 Experience
               </h2>
 
-              <div className="mt-10 space-y-8 border-l border-[#d4af37]/25 pl-7">
-                {EXPERIENCE.map((exp) => (
-                  <div key={`${exp.company}-${exp.period}`} className="relative">
-                    <span className="absolute -left-[33px] top-1.5 h-2.5 w-2.5 rounded-full border border-[#060d18] bg-[#d4af37]" />
+              <div className="relative mt-10 space-y-6 pl-7">
+                {/* Base & Scrubbed Vertical Gold Timeline Line */}
+                <div className="absolute left-0 top-2 bottom-2 w-px bg-[#f3efe6]/12" />
+                <div
+                  ref={expBeamRef}
+                  className="absolute left-0 top-2 bottom-2 w-[2px] origin-top bg-gradient-to-b from-[#d4af37] via-[#e8c97a] to-emerald-400"
+                />
+
+                {EXPERIENCE.map((exp, idx) => (
+                  <div
+                    key={`${exp.company}-${exp.period}`}
+                    ref={(el) => {
+                      expCardRefs.current[idx] = el;
+                    }}
+                    className="relative rounded-sm border border-[#f3efe6]/10 bg-[#04070c]/75 p-5 transition-colors"
+                  >
+                    <span className="absolute -left-[33px] top-6 h-3 w-3 rounded-full border-2 border-[#060d18] bg-[#d4af37] shadow-[0_0_12px_rgba(212,175,55,0.6)]" />
                     <span className="font-eyebrow text-xs uppercase tracking-[0.16em] text-[#d4af37]">
                       {exp.period}
                     </span>
@@ -378,7 +466,10 @@ export default function App() {
                 </div>
                 <h2 className="font-display mt-4 text-4xl font-light text-[#f3efe6]">Skills</h2>
 
-                <div className="mt-6 overflow-hidden rounded-sm border border-emerald-500/30 bg-[#04070c]">
+                <div
+                  ref={xlBoxRef}
+                  className="mt-6 overflow-hidden rounded-sm border border-emerald-500/30 bg-[#04070c]"
+                >
                   <div className="flex items-center gap-3 border-b border-emerald-500/20 bg-emerald-950/30 px-4 py-2.5 font-mono text-xs">
                     <span className="rounded bg-emerald-500/20 px-2 py-0.5 font-bold text-emerald-300">
                       fx
@@ -397,42 +488,61 @@ export default function App() {
                           key={col}
                           type="button"
                           onClick={() => setActiveXlCol(col)}
-                          className={`shrink-0 whitespace-nowrap border-r border-[#f3efe6]/10 px-3.5 py-2.5 transition-colors ${
+                          className={`relative shrink-0 whitespace-nowrap border-r border-[#f3efe6]/10 px-3.5 py-2.5 transition-colors ${
                             active
-                              ? "bg-emerald-500/20 font-semibold text-emerald-300"
+                              ? "font-semibold text-emerald-300"
                               : "text-slate-300 hover:bg-white/5 hover:text-white"
                           }`}
                         >
-                          {colLetter}: {col === "ALL" ? "All" : col}
+                          {active && (
+                            <motion.span
+                              layoutId="xl-active-tab"
+                              transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                              className="absolute inset-0 bg-emerald-500/20"
+                            />
+                          )}
+                          <span className="relative z-10">
+                            {colLetter}: {col === "ALL" ? "All" : col}
+                          </span>
                         </button>
                       );
                     })}
                   </div>
 
-                  <div className="divide-y divide-[#f3efe6]/10">
-                    {visibleSkillGroups.map((group, rowIdx) => (
-                      <div key={group.title} className="grid grid-cols-12">
-                        <div className="col-span-1 flex items-center justify-center border-r border-[#f3efe6]/10 bg-[#070d16] py-4 font-mono text-xs text-emerald-400/75">
-                          {rowIdx + 1}
-                        </div>
-                        <div className="col-span-11 p-4">
-                          <p className="font-eyebrow text-xs uppercase tracking-[0.15em] text-emerald-300">
-                            {group.title}
-                          </p>
-                          <div className="mt-2.5 flex flex-wrap gap-2">
-                            {group.items.map((skill) => (
-                              <span
-                                key={skill}
-                                className="border border-emerald-500/25 bg-emerald-500/5 px-2.5 py-1 font-mono text-xs text-[#f3efe6]/90"
-                              >
-                                {skill}
-                              </span>
-                            ))}
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeXlCol}
+                      initial={{ opacity: 0.4, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0.4, y: -4 }}
+                      transition={{ duration: 0.2 }}
+                      className="divide-y divide-[#f3efe6]/10"
+                    >
+                      {visibleSkillGroups.map((group, rowIdx) => (
+                        <div key={group.title} className="grid grid-cols-12">
+                          <div className="col-span-1 flex items-center justify-center border-r border-[#f3efe6]/10 bg-[#070d16] py-4 font-mono text-xs text-emerald-400/75">
+                            {rowIdx + 1}
+                          </div>
+                          <div className="col-span-11 p-4">
+                            <p className="font-eyebrow text-xs uppercase tracking-[0.15em] text-emerald-300">
+                              {group.title}
+                            </p>
+                            <div className="mt-2.5 flex flex-wrap gap-2">
+                              {group.items.map((skill) => (
+                                <motion.span
+                                  key={skill}
+                                  whileHover={{ y: -2, borderColor: "rgba(52, 211, 153, 0.8)" }}
+                                  className="border border-emerald-500/25 bg-emerald-500/5 px-2.5 py-1 font-mono text-xs text-[#f3efe6]/90 transition-colors hover:bg-emerald-500/15"
+                                >
+                                  {skill}
+                                </motion.span>
+                              ))}
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </motion.div>
+                  </AnimatePresence>
                 </div>
               </div>
 
