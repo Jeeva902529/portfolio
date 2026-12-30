@@ -41,6 +41,10 @@ export default function App() {
   const expBeamRef = useRef(null);
   const expCardRefs = useRef([]);
   const xlBoxRef = useRef(null);
+  const contactSectionRef = useRef(null);
+  const contactCardRef = useRef(null);
+  const contactGlowRef = useRef(null);
+  const contactLineRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setHeaderSolid(window.scrollY > 60);
@@ -138,6 +142,44 @@ export default function App() {
               scrub: 0.5,
             },
           }
+        );
+      }
+    }, section);
+
+    ScrollTrigger.refresh();
+    return () => ctx.revert();
+  }, []);
+
+  // Scroll-scrubbed Contact section animation
+  useEffect(() => {
+    const section = contactSectionRef.current;
+    const card = contactCardRef.current;
+    const glow = contactGlowRef.current;
+    const line = contactLineRef.current;
+    if (!section) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top 85%",
+          end: "center 60%",
+          scrub: 0.5,
+        },
+      });
+
+      if (glow) {
+        tl.fromTo(glow, { scale: 0.7, opacity: 0.2 }, { scale: 1.08, opacity: 0.9, ease: "none" }, 0);
+      }
+      if (line) {
+        tl.fromTo(line, { scaleX: 0 }, { scaleX: 1, ease: "none" }, 0);
+      }
+      if (card) {
+        tl.fromTo(
+          card,
+          { y: 28, borderColor: "rgba(243, 239, 230, 0.1)" },
+          { y: 0, borderColor: "rgba(212, 175, 55, 0.45)", ease: "power2.out" },
+          0
         );
       }
     }, section);
@@ -574,9 +616,24 @@ export default function App() {
         {/* Contact */}
         <section
           id="contact"
+          ref={contactSectionRef}
           className="relative flex flex-col items-center justify-center overflow-hidden border-t border-[#f3efe6]/10 bg-[#04070c] px-5 py-24 text-center sm:px-6"
         >
-          <div className="relative z-10 max-w-2xl">
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <div
+              ref={contactGlowRef}
+              className="h-[420px] w-[420px] rounded-full bg-[#d4af37]/12 blur-[140px]"
+            />
+          </div>
+
+          <div
+            ref={contactCardRef}
+            className="relative z-10 w-full max-w-3xl rounded-sm border border-[#f3efe6]/10 bg-[#060d18]/70 px-6 py-12 backdrop-blur-md sm:px-12"
+          >
+            <div
+              ref={contactLineRef}
+              className="mx-auto mb-8 h-[2px] w-32 origin-center bg-gradient-to-r from-transparent via-[#d4af37] to-transparent"
+            />
             <div className="flex justify-center">
               <Eyebrow>Contact</Eyebrow>
             </div>
@@ -602,22 +659,28 @@ export default function App() {
             </div>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={copyEmail}
                 className="font-eyebrow inline-flex items-center gap-2 rounded-full bg-[#d4af37] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#04070c] transition hover:bg-[#e8c97a]"
               >
                 {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                 {copied ? "Email Copied" : PROFILE.email}
-              </button>
-              <a
+              </motion.button>
+              <motion.a
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 href={`mailto:${PROFILE.email}`}
                 className="font-eyebrow inline-flex items-center gap-2 rounded-full border border-[#f3efe6]/25 px-5 py-3 text-xs uppercase tracking-[0.15em] text-[#f3efe6] transition hover:border-[#d4af37] hover:text-[#d4af37]"
               >
                 <Mail className="h-4 w-4" />
                 Send Email
-              </a>
-              <a
+              </motion.a>
+              <motion.a
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 href={PROFILE.resume}
                 target="_blank"
                 rel="noreferrer"
@@ -625,7 +688,7 @@ export default function App() {
               >
                 <FileText className="h-4 w-4" />
                 Resume PDF
-              </a>
+              </motion.a>
             </div>
           </div>
         </section>
