@@ -1,15 +1,15 @@
 export const PROFILE = {
   name: "Jeevanantham R",
   firstName: "Jeevanantham",
-  role: "Data & ERP Analyst",
+  role: "Data Analyst",
   tagline: "Turning messy marketplace data into numbers finance teams can trust.",
   location: "Bengaluru, India",
   email: "Jeevanantham902529@gmail.com",
   phone: "+91 9363238173",
   github: "https://github.com/Jeeva902529",
   linkedin: "https://www.linkedin.com/in/jeevanantham-r-915514283",
-  resume: "https://github.com/Jeeva902529/Resume-/blob/main/resume.pdf",
-  availability: "Open to Data, ETL & ERP Engineering Roles",
+  resume: "https://raw.githubusercontent.com/Jeeva902529/Resume-/main/resume.pdf",
+  availability: "Open to Data Analyst Roles",
 };
 
 export const HIGHLIGHTS = [
@@ -31,7 +31,7 @@ export const HIGHLIGHTS = [
   {
     value: "8.01 CGPA",
     label: "B.E. Computer Science",
-    detail: "Salesforce Certified Administrator & Platform Developer",
+    detail: "Theni Kammavar Sangam College of Technology (2021–2025)",
   },
 ];
 
@@ -69,7 +69,7 @@ export const PROJECTS = [
     title: "Walmart vs. NetSuite Reconciliation Suite",
     badge: "Flagship · PHP 8 & MySQL",
     summary:
-      "Automated marketplace-to-ERP reconciliation on a 28-table, 9-stored-procedure MySQL schema with transactional PDO batch inserts.",
+      "Automated marketplace-to-ERP reconciliation on a 28-table, 9-stored-procedure MySQL schema with transactional PDO batch inserts and 3-way discrepancy checks.",
     metrics: ["28 Tables · 9 Stored Procs", "3-Way Variance (> $0.01)", "WFS & Seller CSV Export"],
     stack: ["PHP 8", "MySQL", "Stored Procedures", "PhpSpreadsheet", "PDO"],
     image:
@@ -83,7 +83,7 @@ export const PROJECTS = [
     title: "LIVE Target Plus Order Sync Monitor",
     badge: "Real-Time · Python & REST API",
     summary:
-      "Multi-tenant monitor executing dynamic UNION ALL queries across storefront MySQL schemas and polling Target Plus Seller Orders REST API.",
+      "Multi-tenant monitor executing dynamic UNION ALL queries across storefront MySQL schemas and polling the Target Plus Seller Orders REST API to flag sync mismatches.",
     metrics: ["30+ Client Accounts", "DB vs. API Status Mapping", "Auto-Refreshing UI"],
     stack: ["Python", "MySQL", "REST API", "HTML/JS"],
     image:
@@ -95,10 +95,10 @@ export const PROJECTS = [
     id: "amazon-bi",
     category: "BI & Analytics",
     title: "Amazon Data Analytics & BI Pipeline",
-    badge: "Power BI · MariaDB · Python",
+    badge: "Synthetic Dataset · Power BI & Python",
     summary:
-      "End-to-end ETL (Python + LOAD DATA LOCAL INFILE) and 6-procedure MariaDB pipeline transforming ~6,118 Amazon UK settlement rows into a 4-page Power BI report.",
-    metrics: ["48K Net · 4,280 Orders", "86.64% FBA Share", "4-Page Power BI DAX"],
+      "End-to-end ETL (Python + LOAD DATA LOCAL INFILE) and 6-procedure MariaDB pipeline transforming ~6,118 synthetic Amazon UK settlement rows into a 4-page Power BI report.",
+    metrics: ["Synthetic UK Data (~6,118 rows)", "48K Net · 4,280 Orders", "86.64% FBA · 4-Page DAX"],
     stack: ["Python", "MariaDB", "Power BI", "DAX", "SQL ETL"],
     image:
       "https://raw.githubusercontent.com/Jeeva902529/amazon-data-analytics/main/docs/screenshots/executive-overview.png",
@@ -111,7 +111,7 @@ export const PROJECTS = [
     title: "Crave Corner — Restaurant Platform",
     badge: "MERN Stack · Live on Vercel",
     summary:
-      "Full-stack table-ordering & admin management system with React, Tailwind, Framer Motion, Express REST API, and MongoDB Atlas.",
+      "Full-stack table-ordering & admin management system built with React, Tailwind CSS, Framer Motion, Express REST API, and MongoDB Atlas.",
     metrics: ["24 Menu Categories", "Table Session Orders", "Live Customer & Admin Apps"],
     stack: ["React", "Tailwind CSS", "Framer Motion", "Node.js", "MongoDB"],
     image: null,
@@ -177,13 +177,13 @@ export const CREDENTIALS = [
     meta: "CGPA: 8.01",
   },
   {
-    title: "Salesforce Certified Administrator",
+    title: "Salesforce Administrator",
     org: "Salesforce",
-    meta: "Verified Credential",
+    meta: "Course Certificate",
   },
   {
-    title: "Salesforce Certified Platform Developer",
+    title: "Salesforce Platform Developer",
     org: "Salesforce",
-    meta: "Verified Credential",
+    meta: "Course Certificate",
   },
 ];
