@@ -37,6 +37,7 @@ export default function App() {
 
   const projectsSectionRef = useRef(null);
   const projectsTrackRef = useRef(null);
+  const projectsCanvasRef = useRef(null);
   const expSectionRef = useRef(null);
   const expBeamRef = useRef(null);
   const expCardRefs = useRef([]);
@@ -52,35 +53,110 @@ export default function App() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Desktop pinned horizontal strip for "Selected projects"
+  // Desktop pinned horizontal strip + themed background canvas video animation for "Selected projects"
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    if (!mq.matches) return;
-
     const section = projectsSectionRef.current;
     const track = projectsTrackRef.current;
+    const canvas = projectsCanvasRef.current;
+    const pCtx = canvas?.getContext("2d");
     if (!section || !track) return;
 
-    const ctx = gsap.context(() => {
-      const getScrollAmount = () => Math.max(0, track.scrollWidth - window.innerWidth + 80);
+    const totalFrames = 60;
+    const isMobile = window.innerWidth < 768;
+    const frameIndices = isMobile
+      ? Array.from({ length: totalFrames / 2 }, (_, i) => i * 2 + 1)
+      : Array.from({ length: totalFrames }, (_, i) => i + 1);
+    const images = new Array(frameIndices.length);
+    let currentFrame = 0;
 
-      gsap.to(track, {
-        x: () => -getScrollAmount(),
-        ease: "none",
-        scrollTrigger: {
+    const drawProjectFrame = (pos) => {
+      if (!canvas || !pCtx) return;
+      const img = images[pos];
+      if (!img || !img.complete || img.naturalWidth === 0) return;
+      const cw = canvas.width;
+      const ch = canvas.height;
+      const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+      const dw = img.naturalWidth * scale;
+      const dh = img.naturalHeight * scale;
+      pCtx.clearRect(0, 0, cw, ch);
+      pCtx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+    };
+
+    const resizeProjectCanvas = () => {
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(section.clientWidth * dpr);
+      canvas.height = Math.floor(section.clientHeight * dpr);
+      drawProjectFrame(currentFrame);
+    };
+
+    frameIndices.forEach((fNum, idx) => {
+      const img = new Image();
+      img.src = `/project-frames/frame-${String(fNum).padStart(4, "0")}.webp`;
+      img.onload = () => {
+        if (idx === currentFrame || (idx === 0 && currentFrame === 0)) {
+          drawProjectFrame(currentFrame);
+        }
+      };
+      images[idx] = img;
+    });
+
+    resizeProjectCanvas();
+    window.addEventListener("resize", resizeProjectCanvas);
+
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const ctx = gsap.context(() => {
+      if (mq.matches) {
+        const getScrollAmount = () => Math.max(0, track.scrollWidth - window.innerWidth + 80);
+
+        gsap.to(track, {
+          x: () => -getScrollAmount(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: () => `+=${getScrollAmount()}`,
+            pin: true,
+            scrub: 0.5,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              const nextIdx = Math.min(
+                frameIndices.length - 1,
+                Math.max(0, Math.round(self.progress * (frameIndices.length - 1)))
+              );
+              if (nextIdx !== currentFrame) {
+                currentFrame = nextIdx;
+                drawProjectFrame(currentFrame);
+              }
+            },
+          },
+        });
+      } else {
+        ScrollTrigger.create({
           trigger: section,
-          start: "top top",
-          end: () => `+=${getScrollAmount()}`,
-          pin: true,
-          scrub: 0.5,
-          invalidateOnRefresh: true,
-        },
-      });
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+          onUpdate: (self) => {
+            const nextIdx = Math.min(
+              frameIndices.length - 1,
+              Math.max(0, Math.round(self.progress * (frameIndices.length - 1)))
+            );
+            if (nextIdx !== currentFrame) {
+              currentFrame = nextIdx;
+              drawProjectFrame(currentFrame);
+            }
+          },
+        });
+      }
     }, section);
 
     ScrollTrigger.refresh();
 
-    return () => ctx.revert();
+    return () => {
+      window.removeEventListener("resize", resizeProjectCanvas);
+      ctx.revert();
+    };
   }, []);
 
   // Scroll-scrubbed Experience timeline & XL Skills workbook animation
@@ -341,13 +417,20 @@ export default function App() {
           </div>
         </section>
 
-        {/* STEP 3.3: Selected projects (Pinned Horizontal Strip on Desktop, Stacked on Mobile) */}
+        {/* STEP 3.3: Selected projects (Pinned Horizontal Strip + Themed Scroll-Scrubbed Canvas Video) */}
         <section
           id="projects"
           ref={projectsSectionRef}
-          className="overflow-hidden bg-[#060d18] py-20 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-12"
+          className="relative overflow-hidden bg-[#060d18] py-20 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-12"
         >
-          <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-10">
+          {/* Theme-colored scroll-scrubbed video canvas */}
+          <canvas
+            ref={projectsCanvasRef}
+            className="pointer-events-none absolute inset-0 h-full w-full opacity-75"
+            aria-hidden="true"
+          />
+
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-10">
             <Eyebrow>Work</Eyebrow>
             <h2 className="font-display mt-3 text-4xl font-light text-[#f3efe6] sm:text-5xl">
               Selected <span className="italic text-[#e8c97a]">projects</span>
@@ -357,19 +440,19 @@ export default function App() {
           {/* Horizontal Scroll Track on Desktop, Vertical Stack on Mobile */}
           <div
             ref={projectsTrackRef}
-            className="mt-8 flex flex-col gap-6 px-5 sm:px-6 lg:flex-row lg:gap-8 lg:px-10 lg:will-change-transform"
+            className="relative z-10 mt-8 flex flex-col gap-6 px-5 sm:px-6 lg:flex-row lg:gap-8 lg:px-10 lg:will-change-transform"
           >
             {PROJECTS.map((project, idx) => (
               <article
                 key={project.id}
-                className="flex w-full shrink-0 flex-col overflow-hidden rounded-sm border border-[#f3efe6]/12 bg-[#04070c] lg:w-[46vw] lg:max-w-[600px]"
+                className="group flex w-full shrink-0 flex-col overflow-hidden rounded-sm border border-[#f3efe6]/14 bg-[#04070c]/95 backdrop-blur-sm transition-all duration-300 hover:border-[#d4af37]/60 hover:shadow-[0_0_32px_rgba(212,175,55,0.12)] lg:w-[46vw] lg:max-w-[600px]"
               >
                 {project.image ? (
                   <div className="aspect-[16/9] overflow-hidden border-b border-[#f3efe6]/10 bg-slate-950">
                     <img
                       src={project.image}
                       alt={project.title}
-                      className="h-full w-full object-cover object-top"
+                      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
                 ) : (
