@@ -37,6 +37,9 @@ export default function App() {
 
   const projectsSectionRef = useRef(null);
   const projectsTrackRef = useRef(null);
+  const pipelineSectionRef = useRef(null);
+  const pipelineBeamRef = useRef(null);
+  const pipelineCardRefs = useRef([]);
 
   useEffect(() => {
     const onScroll = () => setHeaderSolid(window.scrollY > 60);
@@ -72,6 +75,46 @@ export default function App() {
 
     ScrollTrigger.refresh();
 
+    return () => ctx.revert();
+  }, []);
+
+  // Scroll-scrubbed Pipeline animation after Selected projects
+  useEffect(() => {
+    const section = pipelineSectionRef.current;
+    const beam = pipelineBeamRef.current;
+    const cards = pipelineCardRefs.current.filter(Boolean);
+    if (!section || cards.length === 0) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top 78%",
+          end: "center 42%",
+          scrub: 0.5,
+        },
+      });
+
+      if (beam) {
+        tl.fromTo(beam, { scaleX: 0 }, { scaleX: 1, ease: "none", duration: 1 }, 0);
+      }
+
+      cards.forEach((card, idx) => {
+        tl.fromTo(
+          card,
+          { y: 26, borderColor: "rgba(243, 239, 230, 0.12)" },
+          {
+            y: 0,
+            borderColor: "rgba(212, 175, 55, 0.55)",
+            ease: "power2.out",
+            duration: 0.35,
+          },
+          idx * 0.22
+        );
+      });
+    }, section);
+
+    ScrollTrigger.refresh();
     return () => ctx.revert();
   }, []);
 
@@ -331,23 +374,42 @@ export default function App() {
           </div>
         </section>
 
-        {/* STEP 3.4: Pipeline (4 steps in one row on desktop, stacked on mobile) */}
-        <section id="pipeline" className="border-t border-[#f3efe6]/10 bg-[#04070c] py-20 px-5 sm:px-6 lg:px-10">
+        {/* STEP 3.4: Pipeline (4 steps in one row on desktop, stacked on mobile, scroll-scrubbed beam & cards) */}
+        <section
+          id="pipeline"
+          ref={pipelineSectionRef}
+          className="border-t border-[#f3efe6]/10 bg-[#04070c] py-20 px-5 sm:px-6 lg:px-10"
+        >
           <div className="mx-auto max-w-7xl">
             <Eyebrow>ETL &amp; Reconciliation Flow</Eyebrow>
             <h2 className="font-display mt-4 text-4xl font-light text-[#f3efe6] sm:text-5xl">
               From Raw Feeds to <span className="italic text-[#e8c97a]">Audit-Ready</span> Books
             </h2>
 
-            <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-4">
-              {PIPELINE_STAGES.map((stage) => (
+            {/* Scrubbed Gold Flow Beam */}
+            <div className="relative mt-10 hidden md:block">
+              <div className="h-px w-full bg-[#f3efe6]/12" />
+              <div
+                ref={pipelineBeamRef}
+                className="h-[2px] w-full origin-left -translate-y-px bg-gradient-to-r from-[#d4af37] via-[#e8c97a] to-emerald-400"
+              />
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-4">
+              {PIPELINE_STAGES.map((stage, idx) => (
                 <div
                   key={stage.step}
+                  ref={(el) => {
+                    pipelineCardRefs.current[idx] = el;
+                  }}
                   className="rounded-sm border border-[#f3efe6]/12 bg-[#060d18] p-6"
                 >
-                  <span className="font-eyebrow text-xs uppercase tracking-[0.18em] text-[#d4af37]">
-                    Step {stage.step}
-                  </span>
+                  <div className="flex items-center justify-between">
+                    <span className="font-eyebrow text-xs uppercase tracking-[0.18em] text-[#d4af37]">
+                      Step {stage.step}
+                    </span>
+                    <span className="h-2 w-2 rounded-full bg-[#d4af37]/80" />
+                  </div>
                   <h3 className="font-display mt-2 text-2xl font-light text-[#f3efe6]">
                     {stage.title}
                   </h3>
