@@ -1,14 +1,8 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { MotionConfig } from "framer-motion";
 import {
-  AnimatePresence,
-  MotionConfig,
-  motion,
-  useMotionValueEvent,
-  useScroll,
-  useTransform,
-} from "framer-motion";
-import {
-  ArrowDown,
   ArrowUpRight,
   Check,
   Copy,
@@ -30,53 +24,56 @@ import {
   PROJECTS,
   SKILL_GROUPS,
 } from "./data/portfolioData";
-import {
-  ClipRevealMedia,
-  CountUpStat,
-  Eyebrow,
-  SplitWords,
-} from "./components/MotionPrimitives";
+import { Eyebrow } from "./components/MotionPrimitives";
+import { ScrollCanvasHero } from "./components/ScrollCanvasHero";
 import { MiniReconciliationDemo } from "./components/MiniReconciliationDemo";
 
-const LUXURY_EASE = [0.22, 1, 0.36, 1];
+gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const [headerSolid, setHeaderSolid] = useState(false);
-  const [activeChapter, setActiveChapter] = useState(0);
   const [activeXlCol, setActiveXlCol] = useState("ALL");
   const [copied, setCopied] = useState(false);
 
-  const { scrollY } = useScroll();
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setHeaderSolid(latest > 60);
-  });
+  const projectsSectionRef = useRef(null);
+  const projectsTrackRef = useRef(null);
 
-  // Horizontal Reel scroll scrub
-  const reelRef = useRef(null);
-  const { scrollYProgress: reelProgress } = useScroll({
-    target: reelRef,
-    offset: ["start start", "end end"],
-  });
-  const reelX = useTransform(reelProgress, [0, 0.12, 1], ["0%", "0%", "-54%"]);
-  const reelBg = useTransform(
-    reelProgress,
-    [0, 0.45, 1],
-    ["#04070c", "#081424", "#060d18"]
-  );
+  useEffect(() => {
+    const onScroll = () => setHeaderSolid(window.scrollY > 60);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  // Sticky Chapter Split scroll sync
-  const chapterRef = useRef(null);
-  const { scrollYProgress: chapterProgress } = useScroll({
-    target: chapterRef,
-    offset: ["start center", "end center"],
-  });
-  useMotionValueEvent(chapterProgress, "change", (v) => {
-    const idx = Math.min(
-      PIPELINE_STAGES.length - 1,
-      Math.max(0, Math.floor(v * PIPELINE_STAGES.length))
-    );
-    setActiveChapter(idx);
-  });
+  // Desktop pinned horizontal strip for "Selected projects"
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    if (!mq.matches) return;
+
+    const section = projectsSectionRef.current;
+    const track = projectsTrackRef.current;
+    if (!section || !track) return;
+
+    const ctx = gsap.context(() => {
+      const getScrollAmount = () => Math.max(0, track.scrollWidth - window.innerWidth + 80);
+
+      gsap.to(track, {
+        x: () => -getScrollAmount(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: () => `+=${getScrollAmount()}`,
+          pin: true,
+          scrub: 0.5,
+          invalidateOnRefresh: true,
+        },
+      });
+    }, section);
+
+    ScrollTrigger.refresh();
+
+    return () => ctx.revert();
+  }, []);
 
   const copyEmail = async () => {
     try {
@@ -96,24 +93,25 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="font-body min-h-screen overflow-x-clip bg-[#04070c] text-[#f3efe6]">
-        {/* Transparent-to-Frosted Header */}
+        {/* Header */}
         <header
-          className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+          className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
             headerSolid
-              ? "border-b border-[#f3efe6]/10 bg-[#060d18]/85 backdrop-blur-md"
+              ? "border-b border-[#f3efe6]/10 bg-[#060d18]/90 backdrop-blur-md"
               : "border-b border-transparent bg-transparent"
           }`}
         >
-          <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
+          <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-10">
             <a
               href="#top"
-              className="font-display text-xl font-light tracking-[0.22em] text-[#f3efe6] uppercase"
+              className="font-display text-base font-light tracking-[0.12em] text-[#f3efe6] uppercase sm:text-xl sm:tracking-[0.18em]"
             >
               Jeevanantham
             </a>
 
-            <nav className="hidden items-center gap-8 md:flex">
+            <nav className="hidden items-center gap-7 md:flex">
               {[
+                { label: "Demo", href: "#demo" },
                 { label: "Projects", href: "#projects" },
                 { label: "Pipeline", href: "#pipeline" },
                 { label: "Experience", href: "#experience" },
@@ -122,7 +120,7 @@ export default function App() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="font-eyebrow text-xs uppercase tracking-[0.2em] text-[#f3efe6]/75 transition-colors hover:text-[#d4af37]"
+                  className="font-eyebrow text-xs uppercase tracking-[0.16em] text-[#f3efe6]/80 transition-colors hover:text-[#d4af37]"
                 >
                   {link.label}
                 </a>
@@ -131,33 +129,33 @@ export default function App() {
                 href={PROFILE.resume}
                 target="_blank"
                 rel="noreferrer"
-                className="font-eyebrow inline-flex items-center gap-1.5 rounded-full border border-[#d4af37]/45 px-4 py-2 text-xs uppercase tracking-[0.18em] text-[#d4af37] transition hover:bg-[#d4af37] hover:text-[#04070c]"
+                className="font-eyebrow inline-flex items-center gap-1.5 rounded-full border border-[#d4af37]/50 px-4 py-2 text-xs uppercase tracking-[0.14em] text-[#d4af37] transition hover:bg-[#d4af37] hover:text-[#04070c]"
               >
                 <FileText className="h-3.5 w-3.5" />
                 Resume
               </a>
               <a
                 href="#contact"
-                className="font-eyebrow rounded-full bg-[#d4af37] px-5 py-2 text-xs font-medium uppercase tracking-[0.18em] text-[#04070c] transition hover:bg-[#e8c97a]"
+                className="font-eyebrow rounded-full bg-[#d4af37] px-5 py-2 text-xs font-medium uppercase tracking-[0.14em] text-[#04070c] transition hover:bg-[#e8c97a]"
               >
                 Connect
               </a>
             </nav>
 
-            {/* Mobile Header Actions (Resume + Connect) */}
+            {/* Mobile Header Buttons */}
             <div className="flex items-center gap-2 md:hidden">
               <a
                 href={PROFILE.resume}
                 target="_blank"
                 rel="noreferrer"
-                className="font-eyebrow inline-flex items-center gap-1 rounded-full border border-[#d4af37]/50 px-3.5 py-1.5 text-xs uppercase tracking-[0.15em] text-[#d4af37]"
+                className="font-eyebrow inline-flex items-center gap-1 rounded-full border border-[#d4af37]/50 px-3 py-1.5 text-xs uppercase tracking-[0.12em] text-[#d4af37]"
               >
                 <FileText className="h-3.5 w-3.5" />
                 Resume
               </a>
               <a
                 href="#contact"
-                className="font-eyebrow rounded-full bg-[#d4af37] px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.15em] text-[#04070c]"
+                className="font-eyebrow rounded-full bg-[#d4af37] px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.12em] text-[#04070c]"
               >
                 Connect
               </a>
@@ -165,50 +163,28 @@ export default function App() {
           </div>
         </header>
 
-        {/* 1. Hero + Mini Reconciliation Demo */}
-        <section
-          id="top"
-          className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#060d18] px-6 pt-28 pb-12 lg:px-10"
-        >
-          <div className="pointer-events-none absolute inset-0">
-            <div className="absolute -top-24 left-1/4 h-[480px] w-[480px] rounded-full bg-[#d4af37]/10 blur-[140px]" />
-            <div className="absolute bottom-0 right-1/4 h-[400px] w-[400px] rounded-full bg-[#12324a]/40 blur-[140px]" />
-          </div>
+        {/* STEP 2: 350vh Scroll-Driven Canvas Hero */}
+        <ScrollCanvasHero />
 
-          <div className="relative z-10 mx-auto my-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <Eyebrow>Data Analyst · Bengaluru, India</Eyebrow>
-
-              <h1 className="font-display mt-6 text-[clamp(2.8rem,6vw,5.4rem)] font-light leading-[0.98] tracking-tight text-[#f3efe6]">
-                <SplitWords text="Precision Data." immediate />
-                <br />
-                <SplitWords
-                  text="Trusted Finance."
-                  delay={0.15}
-                  italicIndices={[1]}
-                  immediate
-                />
-              </h1>
-
-              <p className="mt-6 max-w-xl text-sm leading-relaxed text-[#f3efe6]/75 sm:text-base">
-                {PROFILE.tagline} Data Analyst building automated Python, SQL, and NetSuite ERP
-                pipelines processing <span className="text-[#f3efe6]">50,000+ daily transactions</span>{" "}
-                across Amazon, Walmart, Target Plus, and Shopee.
+        {/* STEP 3.1: Reconciliation Demo */}
+        <section id="demo" className="border-t border-[#f3efe6]/10 bg-[#060d18] py-20 px-5 sm:px-6 lg:px-10">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-5">
+              <Eyebrow>Interactive Demo</Eyebrow>
+              <h2 className="font-display mt-4 text-4xl font-light text-[#f3efe6] sm:text-5xl">
+                Automated <span className="italic text-[#e8c97a]">Reconciliation</span>
+              </h2>
+              <p className="mt-4 text-[15px] leading-relaxed text-[#f3efe6]/75 sm:text-base">
+                Test the core logic behind my marketplace pipelines: compare Amazon settlement
+                amounts against NetSuite ERP records to flag variances over $0.01 and missing
+                orders.
               </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                <a
-                  href="#projects"
-                  className="font-eyebrow inline-flex items-center gap-2 rounded-full bg-[#d4af37] px-6 py-3 text-xs font-medium uppercase tracking-[0.2em] text-[#04070c] transition hover:bg-[#e8c97a]"
-                >
-                  View Projects
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
+              <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href={PROFILE.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-eyebrow inline-flex items-center gap-2 rounded-full border border-[#f3efe6]/25 px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#f3efe6] transition hover:border-[#d4af37] hover:text-[#d4af37]"
+                  className="font-eyebrow inline-flex items-center gap-2 rounded-full border border-[#f3efe6]/25 px-5 py-2.5 text-xs uppercase tracking-[0.14em] text-[#f3efe6] transition hover:border-[#d4af37] hover:text-[#d4af37]"
                 >
                   <Github className="h-4 w-4" />
                   GitHub
@@ -217,7 +193,7 @@ export default function App() {
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-eyebrow inline-flex items-center gap-2 rounded-full border border-[#f3efe6]/25 px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#f3efe6] transition hover:border-[#d4af37] hover:text-[#d4af37]"
+                  className="font-eyebrow inline-flex items-center gap-2 rounded-full border border-[#f3efe6]/25 px-5 py-2.5 text-xs uppercase tracking-[0.14em] text-[#f3efe6] transition hover:border-[#d4af37] hover:text-[#d4af37]"
                 >
                   <Linkedin className="h-4 w-4" />
                   LinkedIn
@@ -225,299 +201,170 @@ export default function App() {
               </div>
             </div>
 
-            {/* Interactive Mini Reconciliation Demo */}
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-7">
               <MiniReconciliationDemo />
             </div>
           </div>
-
-          <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between pt-8">
-            <span className="font-eyebrow text-xs uppercase tracking-[0.2em] text-[#f3efe6]/55">
-              {PROFILE.availability}
-            </span>
-            <a
-              href="#metrics"
-              className="font-eyebrow animate-bob inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#d4af37]"
-            >
-              Scroll <ArrowDown className="h-3.5 w-3.5" />
-            </a>
-          </div>
         </section>
 
-        {/* 2. Count-Up Metrics Band */}
-        <section id="metrics" className="border-y border-[#f3efe6]/10 bg-[#04070c] py-20 px-6 lg:px-10">
+        {/* STEP 3.2: Stats (2x2 on mobile, 4 across on desktop) */}
+        <section id="metrics" className="border-y border-[#f3efe6]/10 bg-[#04070c] py-16 px-5 sm:px-6 lg:px-10">
           <div className="mx-auto max-w-7xl">
-            <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-6 sm:gap-8 lg:grid-cols-4">
               {HIGHLIGHTS.map((item) => (
-                <div key={item.label} className="border-l border-[#d4af37]/35 pl-6">
-                  <p className="font-display text-5xl font-light text-[#e8c97a]">
-                    <CountUpStat value={item.value} />
+                <div key={item.label} className="border-l border-[#d4af37]/35 pl-4 sm:pl-6">
+                  <p className="font-display text-3xl font-light text-[#e8c97a] sm:text-5xl">
+                    {item.value}
                   </p>
-                  <p className="font-eyebrow mt-3 text-xs uppercase tracking-[0.18em] text-[#f3efe6]">
+                  <p className="font-eyebrow mt-2 text-xs uppercase tracking-[0.14em] text-[#f3efe6]">
                     {item.label}
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-[#f3efe6]/65">{item.detail}</p>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-[#f3efe6]/70">
+                    {item.detail}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 3. Projects (Horizontal Scroll Reel on Desktop, Vertical on Mobile) */}
-        <section id="projects" ref={reelRef} className="relative lg:h-[260vh]">
-          <motion.div
-            style={{ backgroundColor: reelBg }}
-            className="transition-colors duration-700 lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center lg:overflow-hidden"
-          >
-            {/* Desktop Horizontal Track */}
-            <motion.div
-              style={{ x: reelX }}
-              className="hidden lg:flex lg:items-center lg:gap-10 lg:px-16 will-change-transform"
-            >
-              <div className="w-[28vw] shrink-0 pr-6">
-                <Eyebrow>Selected Works</Eyebrow>
-                <h2 className="font-display mt-4 text-5xl font-light leading-[1.04] text-[#f3efe6]">
-                  Projects
-                </h2>
-                <p className="mt-4 text-sm leading-relaxed text-[#f3efe6]/70">
-                  Scroll to explore production reconciliation suites, real-time order sync monitors, synthetic BI pipelines, and full-stack web apps.
-                </p>
-              </div>
+        {/* STEP 3.3: Selected projects (Pinned Horizontal Strip on Desktop, Stacked on Mobile) */}
+        <section
+          id="projects"
+          ref={projectsSectionRef}
+          className="overflow-hidden bg-[#060d18] py-20 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:py-12"
+        >
+          <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-10">
+            <Eyebrow>Work</Eyebrow>
+            <h2 className="font-display mt-3 text-4xl font-light text-[#f3efe6] sm:text-5xl">
+              Selected <span className="italic text-[#e8c97a]">projects</span>
+            </h2>
+          </div>
 
-              {PROJECTS.map((project, idx) => (
-                <div
-                  key={project.id}
-                  className="group relative flex h-[74vh] w-[44vw] shrink-0 flex-col justify-between overflow-hidden rounded-sm border border-[#f3efe6]/12 bg-[#060d18]"
-                >
-                  {project.image ? (
-                    <ClipRevealMedia
+          {/* Horizontal Scroll Track on Desktop, Vertical Stack on Mobile */}
+          <div
+            ref={projectsTrackRef}
+            className="mt-8 flex flex-col gap-6 px-5 sm:px-6 lg:flex-row lg:gap-8 lg:px-10 lg:will-change-transform"
+          >
+            {PROJECTS.map((project, idx) => (
+              <article
+                key={project.id}
+                className="flex w-full shrink-0 flex-col overflow-hidden rounded-sm border border-[#f3efe6]/12 bg-[#04070c] lg:w-[46vw] lg:max-w-[600px]"
+              >
+                {project.image ? (
+                  <div className="aspect-[16/9] overflow-hidden border-b border-[#f3efe6]/10 bg-slate-950">
+                    <img
                       src={project.image}
                       alt={project.title}
-                      className="h-[46%] w-full border-b border-[#f3efe6]/10"
+                      className="h-full w-full object-cover object-top"
                     />
-                  ) : (
-                    <div className="flex h-[46%] w-full flex-col justify-end border-b border-[#f3efe6]/10 bg-gradient-to-br from-[#122348] via-[#091224] to-[#04070c] p-8">
-                      <span className="font-eyebrow text-xs uppercase tracking-[0.22em] text-[#d4af37]">
-                        Live Production Deployment
-                      </span>
-                      <p className="font-display mt-2 text-4xl font-light text-[#f3efe6]">
-                        Crave Corner · MERN
-                      </p>
-                    </div>
-                  )}
+                  </div>
+                ) : (
+                  <div className="flex aspect-[16/9] flex-col justify-end border-b border-[#f3efe6]/10 bg-gradient-to-br from-[#122348] via-[#091224] to-[#04070c] p-6">
+                    <span className="font-eyebrow text-xs uppercase tracking-[0.16em] text-[#d4af37]">
+                      Live Production Deployment
+                    </span>
+                    <p className="font-display mt-2 text-3xl font-light text-[#f3efe6]">
+                      Crave Corner · MERN
+                    </p>
+                  </div>
+                )}
 
-                  <div className="flex flex-1 flex-col justify-between p-6">
-                    <div>
-                      <span className="font-eyebrow text-xs uppercase tracking-[0.2em] text-[#d4af37]">
-                        0{idx + 1} · {project.badge}
-                      </span>
-                      <h3 className="font-display mt-1.5 text-3xl font-light text-[#f3efe6]">
-                        {project.title}
-                      </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-[#f3efe6]/75">
-                        {project.summary}
-                      </p>
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <span className="font-eyebrow text-xs uppercase tracking-[0.15em] text-[#d4af37]">
+                      0{idx + 1} · {project.badge}
+                    </span>
+                    <h3 className="font-display mt-2 text-3xl font-light text-[#f3efe6]">
+                      {project.title}
+                    </h3>
+                    <p className="mt-2.5 text-[15px] leading-relaxed text-[#f3efe6]/75">
+                      {project.summary}
+                    </p>
 
-                      {/* All 3 Metrics Displayed */}
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {project.metrics.map((m) => (
-                          <span
-                            key={m}
-                            className="rounded-sm border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300"
-                          >
-                            {m}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between border-t border-[#f3efe6]/10 pt-3.5">
-                      <div className="flex flex-wrap gap-2">
-                        {project.stack.slice(0, 4).map((t) => (
-                          <span
-                            key={t}
-                            className="font-eyebrow text-[11px] uppercase tracking-[0.14em] text-[#f3efe6]/60"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <a
-                          href={project.repoUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="font-eyebrow inline-flex items-center gap-1 text-xs uppercase tracking-[0.18em] text-[#d4af37] hover:underline"
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {project.metrics.map((m) => (
+                        <span
+                          key={m}
+                          className="rounded-sm border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300"
                         >
-                          Code <ArrowUpRight className="h-3.5 w-3.5" />
-                        </a>
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="font-eyebrow inline-flex items-center gap-1 rounded-full bg-[#d4af37] px-3 py-1 text-xs font-medium uppercase tracking-[0.15em] text-[#04070c]"
-                          >
-                            Live <ExternalLink className="h-3 w-3" />
-                          </a>
-                        )}
-                      </div>
+                          {m}
+                        </span>
+                      ))}
                     </div>
+
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {project.stack.map((t) => (
+                        <span
+                          key={t}
+                          className="font-eyebrow border border-[#f3efe6]/10 px-2.5 py-0.5 text-xs text-[#f3efe6]/70"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-5 flex items-center gap-4 border-t border-[#f3efe6]/10 pt-4">
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-eyebrow inline-flex items-center gap-1 text-xs uppercase tracking-[0.16em] text-[#d4af37] hover:underline"
+                    >
+                      Source Code <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-eyebrow inline-flex items-center gap-1 rounded-full bg-[#d4af37] px-3.5 py-1 text-xs font-medium uppercase tracking-[0.14em] text-[#04070c]"
+                      >
+                        Live App <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
                   </div>
                 </div>
-              ))}
-            </motion.div>
-
-            {/* Mobile/Tablet Vertical Project Cards */}
-            <div className="space-y-8 px-6 py-16 lg:hidden">
-              <Eyebrow>Selected Works</Eyebrow>
-              <h2 className="font-display text-4xl font-light text-[#f3efe6]">Projects</h2>
-              <div className="grid gap-6">
-                {PROJECTS.map((project, idx) => (
-                  <div
-                    key={project.id}
-                    className="group overflow-hidden rounded-sm border border-[#f3efe6]/12 bg-[#060d18]"
-                  >
-                    {project.image && (
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className="aspect-[16/9] w-full object-cover object-top"
-                      />
-                    )}
-                    <div className="p-6">
-                      <span className="font-eyebrow text-xs uppercase tracking-[0.18em] text-[#d4af37]">
-                        0{idx + 1} · {project.badge}
-                      </span>
-                      <h3 className="font-display mt-2 text-2xl font-light text-[#f3efe6]">
-                        {project.title}
-                      </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-[#f3efe6]/75">
-                        {project.summary}
-                      </p>
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {project.metrics.map((m) => (
-                          <span
-                            key={m}
-                            className="rounded-sm border border-emerald-400/25 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-300"
-                          >
-                            {m}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="mt-4 flex gap-3">
-                        <a
-                          href={project.repoUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="font-eyebrow inline-flex items-center gap-1 text-xs uppercase tracking-[0.18em] text-[#d4af37]"
-                        >
-                          Source Code <ArrowUpRight className="h-3.5 w-3.5" />
-                        </a>
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="font-eyebrow inline-flex items-center gap-1 text-xs uppercase tracking-[0.18em] text-[#f3efe6]"
-                          >
-                            Live App <ExternalLink className="h-3 w-3" />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+              </article>
+            ))}
+          </div>
         </section>
 
-        {/* 4. Interactive Sticky Chapter Split (#pipeline) */}
-        <section id="pipeline" ref={chapterRef} className="relative bg-[#04070c] py-20 lg:h-[240vh] lg:py-0">
-          <div className="mx-auto max-w-7xl px-6 lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center lg:gap-16 lg:px-10">
-            <div className="hidden lg:block lg:w-1/2">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={PIPELINE_STAGES[activeChapter].step}
-                  initial={{ opacity: 0.4, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0.4, y: -6 }}
-                  transition={{ duration: 0.2, ease: LUXURY_EASE }}
-                  className="relative flex h-[420px] flex-col justify-between overflow-hidden rounded-sm border border-[#d4af37]/25 bg-gradient-to-br from-[#0a1628] via-[#060d18] to-[#04070c] p-10"
+        {/* STEP 3.4: Pipeline (4 steps in one row on desktop, stacked on mobile) */}
+        <section id="pipeline" className="border-t border-[#f3efe6]/10 bg-[#04070c] py-20 px-5 sm:px-6 lg:px-10">
+          <div className="mx-auto max-w-7xl">
+            <Eyebrow>ETL &amp; Reconciliation Flow</Eyebrow>
+            <h2 className="font-display mt-4 text-4xl font-light text-[#f3efe6] sm:text-5xl">
+              From Raw Feeds to <span className="italic text-[#e8c97a]">Audit-Ready</span> Books
+            </h2>
+
+            <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-4">
+              {PIPELINE_STAGES.map((stage) => (
+                <div
+                  key={stage.step}
+                  className="rounded-sm border border-[#f3efe6]/12 bg-[#060d18] p-6"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-eyebrow text-xs uppercase tracking-[0.22em] text-[#d4af37]">
-                      Stage {PIPELINE_STAGES[activeChapter].step}
-                    </span>
-                    <span className="font-display text-5xl font-light text-[#d4af37]/30">
-                      {PIPELINE_STAGES[activeChapter].step}
-                    </span>
-                  </div>
-
-                  <div>
-                    <p className="font-eyebrow text-xs uppercase tracking-[0.2em] text-[#e8c97a]">
-                      {PIPELINE_STAGES[activeChapter].subtitle}
-                    </p>
-                    <h3 className="font-display mt-3 text-4xl font-light text-[#f3efe6]">
-                      {PIPELINE_STAGES[activeChapter].title}
-                    </h3>
-                    <p className="mt-4 text-sm leading-relaxed text-[#f3efe6]/75">
-                      {PIPELINE_STAGES[activeChapter].detail}
-                    </p>
-                  </div>
-
-                  <div className="h-px w-full bg-gradient-to-r from-[#d4af37]/60 via-[#d4af37]/15 to-transparent" />
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            <div className="lg:w-1/2">
-              <Eyebrow>ETL &amp; Reconciliation Flow</Eyebrow>
-              <h2 className="font-display mt-4 text-4xl font-light text-[#f3efe6] sm:text-5xl">
-                From Raw Feeds to Audit-Ready Books
-              </h2>
-
-              <div className="mt-10 space-y-5">
-                {PIPELINE_STAGES.map((stage, idx) => {
-                  const isActive = activeChapter === idx;
-                  return (
-                    <button
-                      key={stage.step}
-                      type="button"
-                      onClick={() => setActiveChapter(idx)}
-                      className={`group block w-full border-b border-[#f3efe6]/10 pb-5 text-left transition-opacity duration-200 ${
-                        isActive ? "opacity-100" : "opacity-55 hover:opacity-85"
-                      }`}
-                    >
-                      <div className="flex items-center gap-4">
-                        {isActive && (
-                          <motion.span layoutId="chapter-dash" className="h-px w-7 bg-[#d4af37]" />
-                        )}
-                        <span className="font-eyebrow text-xs uppercase tracking-[0.2em] text-[#d4af37]">
-                          {stage.step}
-                        </span>
-                        <h3 className="font-display text-2xl font-light text-[#f3efe6] sm:text-3xl">
-                          {stage.title}
-                        </h3>
-                      </div>
-                      {isActive && (
-                        <p className="mt-2 pl-12 text-xs leading-relaxed text-[#f3efe6]/75">
-                          {stage.subtitle} — {stage.detail}
-                        </p>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
+                  <span className="font-eyebrow text-xs uppercase tracking-[0.18em] text-[#d4af37]">
+                    Step {stage.step}
+                  </span>
+                  <h3 className="font-display mt-2 text-2xl font-light text-[#f3efe6]">
+                    {stage.title}
+                  </h3>
+                  <p className="mt-1 text-xs font-medium text-[#e8c97a]/90">{stage.subtitle}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-[#f3efe6]/70">
+                    {stage.detail}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* 5. Experience & Skills */}
-        <section id="experience" className="border-t border-[#f3efe6]/10 bg-[#060d18] py-24 px-6 lg:px-10">
-          <div className="mx-auto grid max-w-7xl gap-16 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+        {/* STEP 3.5: Experience and Skills */}
+        <section id="experience" className="border-t border-[#f3efe6]/10 bg-[#060d18] py-20 px-5 sm:px-6 lg:px-10">
+          <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-6">
               <Eyebrow>Career</Eyebrow>
               <h2 className="font-display mt-4 text-4xl font-light text-[#f3efe6] sm:text-5xl">
                 Experience
@@ -527,17 +374,17 @@ export default function App() {
                 {EXPERIENCE.map((exp) => (
                   <div key={`${exp.company}-${exp.period}`} className="relative">
                     <span className="absolute -left-[33px] top-1.5 h-2.5 w-2.5 rounded-full border border-[#060d18] bg-[#d4af37]" />
-                    <span className="font-eyebrow text-xs uppercase tracking-[0.2em] text-[#d4af37]">
+                    <span className="font-eyebrow text-xs uppercase tracking-[0.16em] text-[#d4af37]">
                       {exp.period}
                     </span>
                     <h3 className="font-display mt-1 text-2xl font-light text-[#f3efe6]">
                       {exp.role}
                     </h3>
-                    <p className="text-sm text-[#e8c97a]/90">{exp.company}</p>
-                    <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#f3efe6]/70 sm:text-sm">
+                    <p className="text-[15px] text-[#e8c97a]/90">{exp.company}</p>
+                    <ul className="mt-3 space-y-2 text-[15px] leading-relaxed text-[#f3efe6]/75">
                       {exp.points.map((pt, i) => (
                         <li key={i} className="flex gap-2.5">
-                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#d4af37]" />
+                          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d4af37]" />
                           <span>{pt}</span>
                         </li>
                       ))}
@@ -547,12 +394,12 @@ export default function App() {
               </div>
             </div>
 
-            {/* Skills Workbook */}
-            <div id="skills" className="space-y-10 lg:col-span-6">
+            {/* Skills */}
+            <div id="skills" className="min-w-0 space-y-10 lg:col-span-6">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1">
                   <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-400" />
-                  <span className="font-eyebrow text-xs uppercase tracking-[0.2em] text-emerald-300">
+                  <span className="font-eyebrow text-xs uppercase tracking-[0.16em] text-emerald-300">
                     Technical Stack
                   </span>
                 </div>
@@ -568,7 +415,7 @@ export default function App() {
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap border-b border-[#f3efe6]/10 bg-[#070d16] font-mono text-xs">
+                  <div className="flex flex-nowrap overflow-x-auto border-b border-[#f3efe6]/10 bg-[#070d16] font-mono text-xs">
                     {["ALL", ...SKILL_GROUPS.map((g) => g.title)].map((col, idx) => {
                       const active = activeXlCol === col;
                       const colLetter = idx === 0 ? "★" : String.fromCharCode(64 + idx);
@@ -577,10 +424,10 @@ export default function App() {
                           key={col}
                           type="button"
                           onClick={() => setActiveXlCol(col)}
-                          className={`border-r border-[#f3efe6]/10 px-3 py-2 transition-colors ${
+                          className={`shrink-0 whitespace-nowrap border-r border-[#f3efe6]/10 px-3.5 py-2.5 transition-colors ${
                             active
                               ? "bg-emerald-500/20 font-semibold text-emerald-300"
-                              : "text-slate-400 hover:bg-white/5 hover:text-white"
+                              : "text-slate-300 hover:bg-white/5 hover:text-white"
                           }`}
                         >
                           {colLetter}: {col === "ALL" ? "All" : col}
@@ -596,14 +443,14 @@ export default function App() {
                           {rowIdx + 1}
                         </div>
                         <div className="col-span-11 p-4">
-                          <p className="font-eyebrow text-xs uppercase tracking-[0.18em] text-emerald-300">
+                          <p className="font-eyebrow text-xs uppercase tracking-[0.15em] text-emerald-300">
                             {group.title}
                           </p>
                           <div className="mt-2.5 flex flex-wrap gap-2">
                             {group.items.map((skill) => (
                               <span
                                 key={skill}
-                                className="border border-emerald-500/25 bg-emerald-500/5 px-2.5 py-1 font-mono text-xs text-[#f3efe6]/90 transition-colors hover:border-emerald-400 hover:bg-emerald-500/15"
+                                className="border border-emerald-500/25 bg-emerald-500/5 px-2.5 py-1 font-mono text-xs text-[#f3efe6]/90"
                               >
                                 {skill}
                               </span>
@@ -618,7 +465,7 @@ export default function App() {
 
               <div>
                 <h3 className="font-display text-2xl font-light text-[#f3efe6]">
-                  Education &amp; Certificates
+                  Education &amp; Certifications
                 </h3>
                 <div className="mt-4 space-y-3">
                   {CREDENTIALS.map((cred) => (
@@ -627,10 +474,10 @@ export default function App() {
                       className="flex items-start justify-between gap-4 border-b border-[#f3efe6]/10 pb-3"
                     >
                       <div>
-                        <p className="text-sm font-medium text-[#f3efe6]">{cred.title}</p>
-                        <p className="mt-0.5 text-xs text-[#f3efe6]/60">{cred.org}</p>
+                        <p className="text-[15px] font-medium text-[#f3efe6]">{cred.title}</p>
+                        <p className="mt-0.5 text-xs text-[#f3efe6]/65">{cred.org}</p>
                       </div>
-                      <span className="font-eyebrow shrink-0 text-xs uppercase tracking-[0.16em] text-[#d4af37]">
+                      <span className="font-eyebrow shrink-0 text-xs uppercase tracking-[0.14em] text-[#d4af37]">
                         {cred.meta}
                       </span>
                     </div>
@@ -641,24 +488,20 @@ export default function App() {
           </div>
         </section>
 
-        {/* 6. Contact Section */}
+        {/* Contact */}
         <section
           id="contact"
-          className="relative flex min-h-[65vh] flex-col items-center justify-center overflow-hidden border-t border-[#f3efe6]/10 bg-[#04070c] px-6 py-24 text-center"
+          className="relative flex flex-col items-center justify-center overflow-hidden border-t border-[#f3efe6]/10 bg-[#04070c] px-5 py-24 text-center sm:px-6"
         >
-          <div className="pointer-events-none absolute inset-0">
-            <div className="absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#d4af37]/10 blur-[140px]" />
-          </div>
-
           <div className="relative z-10 max-w-2xl">
             <div className="flex justify-center">
-              <Eyebrow>Let&apos;s Connect</Eyebrow>
+              <Eyebrow>Contact</Eyebrow>
             </div>
-            <h2 className="font-display mt-6 text-4xl font-light leading-tight text-[#f3efe6] sm:text-6xl">
-              Ready to Build Reliable Data Systems.
+            <h2 className="font-display mt-5 text-4xl font-light leading-tight text-[#f3efe6] sm:text-5xl">
+              Ready to Build <span className="italic text-[#e8c97a]">Reliable</span> Data Systems.
             </h2>
-            <p className="mt-5 text-sm leading-relaxed text-[#f3efe6]/70 sm:text-base">
-              Open to Data Analyst roles focused on SQL, Python ETL, Power BI, and financial reconciliation.
+            <p className="mt-4 text-[15px] leading-relaxed text-[#f3efe6]/75 sm:text-base">
+              {PROFILE.availability}.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-[#f3efe6]/75">
@@ -666,24 +509,27 @@ export default function App() {
                 <MapPin className="h-3.5 w-3.5 text-[#d4af37]" />
                 {PROFILE.location}
               </span>
-              <a href={`tel:${PROFILE.phone}`} className="inline-flex items-center gap-1.5 hover:text-[#d4af37]">
+              <a
+                href={`tel:${PROFILE.phone}`}
+                className="inline-flex items-center gap-1.5 hover:text-[#d4af37]"
+              >
                 <Phone className="h-3.5 w-3.5 text-[#d4af37]" />
                 {PROFILE.phone}
               </a>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
               <button
                 type="button"
                 onClick={copyEmail}
-                className="font-eyebrow inline-flex items-center gap-2 rounded-full bg-[#d4af37] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-[#04070c] transition hover:bg-[#e8c97a]"
+                className="font-eyebrow inline-flex items-center gap-2 rounded-full bg-[#d4af37] px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-[#04070c] transition hover:bg-[#e8c97a]"
               >
                 {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                 {copied ? "Email Copied" : PROFILE.email}
               </button>
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="font-eyebrow inline-flex items-center gap-2 rounded-full border border-[#f3efe6]/25 px-6 py-3.5 text-xs uppercase tracking-[0.18em] text-[#f3efe6] transition hover:border-[#d4af37] hover:text-[#d4af37]"
+                className="font-eyebrow inline-flex items-center gap-2 rounded-full border border-[#f3efe6]/25 px-5 py-3 text-xs uppercase tracking-[0.15em] text-[#f3efe6] transition hover:border-[#d4af37] hover:text-[#d4af37]"
               >
                 <Mail className="h-4 w-4" />
                 Send Email
@@ -692,7 +538,7 @@ export default function App() {
                 href={PROFILE.resume}
                 target="_blank"
                 rel="noreferrer"
-                className="font-eyebrow inline-flex items-center gap-2 rounded-full border border-[#f3efe6]/25 px-6 py-3.5 text-xs uppercase tracking-[0.18em] text-[#f3efe6] transition hover:border-[#d4af37] hover:text-[#d4af37]"
+                className="font-eyebrow inline-flex items-center gap-2 rounded-full border border-[#f3efe6]/25 px-5 py-3 text-xs uppercase tracking-[0.15em] text-[#f3efe6] transition hover:border-[#d4af37] hover:text-[#d4af37]"
               >
                 <FileText className="h-4 w-4" />
                 Resume PDF
@@ -701,13 +547,10 @@ export default function App() {
           </div>
         </section>
 
-        {/* Clean Footer */}
-        <footer className="border-t border-[#f3efe6]/10 bg-[#04070c] py-10 px-6 text-center">
-          <p className="font-display text-lg font-light tracking-[0.28em] text-[#f3efe6]/85 uppercase">
-            Jeevanantham R
-          </p>
-          <p className="font-eyebrow mt-3 text-xs uppercase tracking-[0.2em] text-[#f3efe6]/50">
-            © {new Date().getFullYear()} Jeevanantham R · Bengaluru, India
+        {/* Footer */}
+        <footer className="border-t border-[#f3efe6]/10 bg-[#04070c] py-8 px-6 text-center">
+          <p className="font-eyebrow text-xs text-[#f3efe6]/60">
+            © {new Date().getFullYear()} {PROFILE.name}
           </p>
         </footer>
       </div>

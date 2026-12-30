@@ -8,8 +8,8 @@ export const PROFILE = {
   phone: "+91 9363238173",
   github: "https://github.com/Jeeva902529",
   linkedin: "https://www.linkedin.com/in/jeevanantham-r-915514283",
-  resume: "https://raw.githubusercontent.com/Jeeva902529/Resume-/main/resume.pdf",
-  availability: "Open to Data Analyst Roles",
+  resume: "/resume.pdf",
+  availability: "Open to Data Analyst and ETL roles",
 };
 
 export const HIGHLIGHTS = [
@@ -72,8 +72,7 @@ export const PROJECTS = [
       "Automated marketplace-to-ERP reconciliation on a 28-table, 9-stored-procedure MySQL schema with transactional PDO batch inserts and 3-way discrepancy checks.",
     metrics: ["28 Tables · 9 Stored Procs", "3-Way Variance (> $0.01)", "WFS & Seller CSV Export"],
     stack: ["PHP 8", "MySQL", "Stored Procedures", "PhpSpreadsheet", "PDO"],
-    image:
-      "https://raw.githubusercontent.com/Jeeva902529/walmart-netsuite-reconciliation/main/docs/screenshots/reconciliation-dashboard.png",
+    image: "/walmart.png",
     repoUrl: "https://github.com/Jeeva902529/walmart-netsuite-reconciliation",
     liveUrl: null,
   },
@@ -95,7 +94,7 @@ export const PROJECTS = [
     id: "amazon-bi",
     category: "BI & Analytics",
     title: "Amazon Data Analytics & BI Pipeline",
-    badge: "Synthetic Dataset · Power BI & Python",
+    badge: "Synthetic Data · Power BI & Python",
     summary:
       "End-to-end ETL (Python + LOAD DATA LOCAL INFILE) and 6-procedure MariaDB pipeline transforming ~6,118 synthetic Amazon UK settlement rows into a 4-page Power BI report.",
     metrics: ["Synthetic UK Data (~6,118 rows)", "48K Net · 4,280 Orders", "86.64% FBA · 4-Page DAX"],
@@ -179,11 +178,11 @@ export const CREDENTIALS = [
   {
     title: "Salesforce Administrator",
     org: "Salesforce",
-    meta: "Course Certificate",
+    meta: "Certified",
   },
   {
     title: "Salesforce Platform Developer",
     org: "Salesforce",
-    meta: "Course Certificate",
+    meta: "Certified",
   },
 ];
